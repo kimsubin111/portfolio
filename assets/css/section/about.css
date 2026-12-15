@@ -43,15 +43,18 @@
     align-items: center;
 }
 
-/* 실버 로고 공통 - 앞쪽 배치 */
+/* 실버 메탈 공통 설정 */
 
 .about_page .silver_logo {
     position: absolute;
     top: 50%;
     left: 50%;
 
-    width: clamp(240px, 23.5vw, 450px);
     height: auto;
+    max-width: calc(100% - 48px);
+
+    display: block;
+    object-fit: contain;
 
     transform: translate(-50%, -50%);
 
@@ -59,11 +62,10 @@
     pointer-events: none;
 }
 
-/* 상단 정적 이미지 기본 숨김 */
+/* 상단 실버 로고 */
 
-.about_intro .logo_static,
-.about_outro .logo_static {
-    display: none;
+.about_intro .silver_logo {
+    width: clamp(240px, 23.5vw, 450px);
 }
 
 /* 상단 문구 - 로고 뒤쪽 배치 */
@@ -267,7 +269,13 @@
     align-items: center;
 }
 
-/* 하단 문구 - 로고 뒤쪽 배치 */
+/* 하단 무한루프 실버 메탈 */
+
+.about_outro .silver_logo {
+    width: clamp(260px, 28vw, 540px);
+}
+
+/* 하단 문구 - 메탈 뒤쪽 배치 */
 
 .outro_visual h2 {
     position: relative;
@@ -391,6 +399,10 @@
         height: 400px;
     }
 
+    .about_outro .silver_logo {
+        width: clamp(260px, 35vw, 400px);
+    }
+
     /* 푸터 */
 
     .about_page #footer .footer_inner {
@@ -500,6 +512,10 @@
         height: 340px;
     }
 
+    .about_outro .silver_logo {
+        width: clamp(220px, 60vw, 340px);
+    }
+
     /* 푸터 */
 
     .about_page #footer {
@@ -550,16 +566,14 @@
 
 /* ========================================
    ABOUT - 움직임 감소 설정
+
+   영상은 표시하고 HTML의 JS에서 재생 정지
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
     .about_intro video.silver_logo,
     .about_outro video.silver_logo {
-        display: none;
-    }
-
-    .about_intro .logo_static,
-    .about_outro .logo_static {
         display: block;
+        animation: none;
     }
 }
