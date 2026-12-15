@@ -1,0 +1,565 @@
+/* ========================================
+   ABOUT - 기본 설정
+======================================== */
+
+.about_page {
+    background-color: #f5f5f5;
+}
+
+/* 현재 페이지 메뉴 활성화 */
+
+.about_page #header .gnb a.active {
+    color: var(--mainBg);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* ========================================
+   ABOUT - 상단 인트로
+======================================== */
+
+.about_intro {
+    position: relative;
+    width: 100%;
+    height: 610px;
+
+    background-color: #191919;
+    color: #f5f5f5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.intro_visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 실버 로고 공통 - 앞쪽 배치 */
+
+.about_page .silver_logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: clamp(240px, 23.5vw, 450px);
+    height: auto;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 상단 정적 이미지 기본 숨김 */
+
+.about_intro .logo_static,
+.about_outro .logo_static {
+    display: none;
+}
+
+/* 상단 문구 - 로고 뒤쪽 배치 */
+
+.intro_visual h1 {
+    position: relative;
+    z-index: 1;
+
+    margin: 0;
+    padding: 0 24px;
+
+    font-size: clamp(32px, 4.5vw, 86px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+
+    color: #f5f5f5;
+    text-align: center;
+}
+
+/* ========================================
+   ABOUT - 콘텐츠 영역
+======================================== */
+
+.about_content {
+    position: relative;
+    width: 100%;
+
+    padding: 52px 0 160px;
+
+    background-color: #f5f5f5;
+    color: var(--subColor100);
+}
+
+/* ========================================
+   ABOUT - 자기소개
+======================================== */
+
+.about_desc {
+    border-top: 1px solid var(--mainBg);
+    padding-top: 20px;
+}
+
+.about_desc p {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: var(--mainBg100);
+}
+
+/* ========================================
+   ABOUT - 정보 레이아웃
+======================================== */
+
+.about_info {
+    margin-top: 160px;
+}
+
+.info_row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 57.5%)
+        minmax(0, 42.5%);
+
+    align-items: start;
+}
+
+/* 왼쪽 제목 영역 */
+
+.info_title {
+    padding-top: 24px;
+    min-width: 0;
+}
+
+.info_title h2 {
+    margin: 0;
+
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.info_title p {
+    margin: 6px 0 0;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--mainBg);
+}
+
+/* ========================================
+   ABOUT - 오른쪽 세부 정보
+======================================== */
+
+.info_detail {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+    min-width: 0;
+
+    border-top: 1px solid var(--mainBg100);
+
+    margin: 0;
+    padding: 72px 0;
+}
+
+.info_item {
+    display: grid;
+
+    grid-template-columns:
+        120px
+        minmax(0, 1fr);
+
+    column-gap: 24px;
+    align-items: start;
+}
+
+.info_item dt {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #888;
+
+    overflow-wrap: anywhere;
+}
+
+.info_item dd {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: var(--subColor100);
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* 학력사항 세부 설명 */
+
+.info_note {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #888;
+}
+
+.info_note:empty {
+    display: none;
+}
+
+/* 마지막 항목 하단 여백 */
+
+.info_row:last-child .info_detail {
+    padding-bottom: 0;
+}
+
+/* ========================================
+   ABOUT - 하단 아웃트로
+======================================== */
+
+.about_outro {
+    position: relative;
+    width: 100%;
+    height: 500px;
+
+    background-color: #191919;
+    color: #f5f5f5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.outro_visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 하단 문구 - 로고 뒤쪽 배치 */
+
+.outro_visual h2 {
+    position: relative;
+    z-index: 1;
+
+    margin: 0;
+    padding: 0 24px;
+
+    font-size: clamp(30px, 4.7vw, 90px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+
+    color: #f5f5f5;
+    text-align: center;
+}
+
+/* ========================================
+   ABOUT - 전용 푸터
+======================================== */
+
+.about_page #footer {
+    position: relative;
+    width: 100%;
+
+    padding: 0 0 36px;
+
+    background-color: #191919;
+    color: #f5f5f5;
+}
+
+.about_page #footer .footer_inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    border-top: 1px solid var(--mainBg);
+    padding-top: 32px;
+}
+
+.about_page #footer p {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   ABOUT - 태블릿 반응형
+   1024px 이하
+======================================== */
+
+@media (max-width: 1024px) {
+    /* 상단 인트로 */
+
+    .about_intro {
+        height: 500px;
+    }
+
+    /* 콘텐츠 영역 */
+
+    .about_content {
+        padding-bottom: 100px;
+    }
+
+    .about_info {
+        margin-top: 100px;
+    }
+
+    .about_desc p {
+        font-size: 18px;
+    }
+
+    /* 정보 레이아웃 */
+
+    .info_row {
+        grid-template-columns:
+            minmax(0, 40%)
+            minmax(0, 60%);
+    }
+
+    .info_title h2 {
+        font-size: 28px;
+    }
+
+    .info_title p {
+        font-size: 16px;
+    }
+
+    .info_detail {
+        padding: 48px 0;
+    }
+
+    .info_item {
+        grid-template-columns:
+            110px
+            minmax(0, 1fr);
+
+        column-gap: 16px;
+    }
+
+    .info_item dt {
+        font-size: 14px;
+    }
+
+    .info_item dd {
+        font-size: 16px;
+    }
+
+    .info_note {
+        font-size: 14px;
+    }
+
+    /* 하단 아웃트로 */
+
+    .about_outro {
+        height: 400px;
+    }
+
+    /* 푸터 */
+
+    .about_page #footer .footer_inner {
+        flex-wrap: wrap;
+        gap: 12px 24px;
+    }
+
+    .about_page #footer p {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   ABOUT - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 상단 인트로 */
+
+    .about_intro {
+        height: 420px;
+    }
+
+    /* 콘텐츠 영역 */
+
+    .about_content {
+        padding: 40px 0 80px;
+    }
+
+    .about_desc p {
+        font-size: 16px;
+        line-height: 1.7;
+
+        word-break: keep-all;
+    }
+
+    .about_desc br {
+        display: none;
+    }
+
+    /* 정보 레이아웃 */
+
+    .about_info {
+        margin-top: 64px;
+    }
+
+    .info_row {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+        margin-bottom: 48px;
+    }
+
+    .info_row:last-child {
+        margin-bottom: 0;
+    }
+
+    .info_title {
+        padding-top: 0;
+    }
+
+    .info_title h2 {
+        font-size: 26px;
+    }
+
+    .info_title p {
+        font-size: 16px;
+    }
+
+    /* 오른쪽 세부 정보 */
+
+    .info_detail {
+        padding: 24px 0 0;
+        gap: 20px;
+    }
+
+    .info_item {
+        grid-template-columns:
+            clamp(90px, 25vw, 110px)
+            minmax(0, 1fr);
+
+        column-gap: 12px;
+    }
+
+    .info_item dt {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .info_item dd {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .info_note {
+        margin-top: 6px;
+
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* 하단 아웃트로 */
+
+    .about_outro {
+        height: 340px;
+    }
+
+    /* 푸터 */
+
+    .about_page #footer {
+        padding-bottom: 24px;
+    }
+
+    .about_page #footer .footer_inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding-top: 24px;
+    }
+
+    .about_page #footer p {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ========================================
+   ABOUT - 소형 모바일 반응형
+   480px 이하
+======================================== */
+
+@media (max-width: 480px) {
+    /* 정보 영역 */
+
+    .info_item {
+        grid-template-columns:
+            90px
+            minmax(0, 1fr);
+
+        column-gap: 12px;
+    }
+
+    .info_title h2 {
+        font-size: 24px;
+    }
+
+    /* 푸터 */
+
+    .about_page #footer p {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* ========================================
+   ABOUT - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .about_intro video.silver_logo,
+    .about_outro video.silver_logo {
+        display: none;
+    }
+
+    .about_intro .logo_static,
+    .about_outro .logo_static {
+        display: block;
+    }
+}

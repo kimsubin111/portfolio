@@ -1,0 +1,338 @@
+/* ========================================
+   VIDEO MODAL - 영상 썸네일
+======================================== */
+
+.video_trigger {
+    position: relative;
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
+    border: 0;
+
+    background: #000;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.video_trigger img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* ========================================
+   VIDEO MODAL - SVG 재생 버튼
+======================================== */
+
+.video_play {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    display: block;
+
+    width: clamp(56px, 4.7vw, 90px);
+    aspect-ratio: 1;
+
+    background-image: url("../../img/play.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+/* 재생 버튼 Hover */
+
+.video_trigger:hover .video_play,
+.video_trigger:focus-visible .video_play {
+    transform: translate(-50%, -50%) scale(1.15);
+
+    filter: brightness(0) invert(1);
+}
+
+/* 키보드 접근성 */
+
+.video_trigger:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 5px;
+}
+
+/* ========================================
+   VIDEO MODAL - 배경 스크롤 방지
+======================================== */
+
+html.video_modal_open,
+html.video_modal_open body {
+    overflow: hidden;
+}
+
+/* ========================================
+   VIDEO MODAL - 전체 화면 레이아웃
+======================================== */
+
+.video_modal {
+    --video-ratio: 1.7777777778;
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 24px;
+    border: 0;
+
+    background: transparent;
+    color: #fff;
+
+    overflow: auto;
+}
+
+.video_modal[open] {
+    display: grid;
+    place-items: center;
+}
+
+.video_modal:not([open]) {
+    display: none;
+}
+
+/* ========================================
+   VIDEO MODAL - 흑백 반투명 배경
+======================================== */
+
+.video_modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+
+    -webkit-backdrop-filter: grayscale(100%);
+    backdrop-filter: grayscale(100%);
+
+    animation: videoBackdropIn 0.35s ease both;
+}
+
+/* ========================================
+   VIDEO MODAL - 중앙 영상 영역
+======================================== */
+
+.video_modal_inner {
+    width: min(100%, 1440px, calc((100vh - 112px) * var(--video-ratio)));
+
+    width: min(100%, 1440px, calc((100dvh - 112px) * var(--video-ratio)));
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    animation: videoModalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ========================================
+   VIDEO MODAL - 닫기 버튼
+======================================== */
+
+.video_close {
+    position: relative;
+    align-self: flex-end;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    padding: 0;
+    border: 0;
+
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+
+    /* 기존 텍스트 X 숨김 */
+
+    color: transparent;
+    font-size: 32px;
+    font-family: inherit;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+/* X 아이콘 공통 설정 */
+
+.video_close::before,
+.video_close::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 18px;
+    height: 2px;
+
+    background-color: #fff;
+
+    transform-origin: center;
+
+    pointer-events: none;
+}
+
+/* 오른쪽 아래 방향 선 */
+
+.video_close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* 오른쪽 위 방향 선 */
+
+.video_close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* 닫기 버튼 Hover */
+
+.video_close:hover {
+    background-color: var(--mainBg);
+}
+
+/* 키보드 접근성 */
+
+.video_close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   VIDEO MODAL - 영상
+======================================== */
+
+.modal_video {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: var(--video-ratio);
+
+    object-fit: contain;
+
+    background-color: #000;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+/* ========================================
+   VIDEO MODAL - 영상 로딩 오류
+======================================== */
+
+.video_error {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.video_error[hidden] {
+    display: none;
+}
+
+/* ========================================
+   VIDEO MODAL - 등장 모션
+======================================== */
+
+@keyframes videoBackdropIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes videoModalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   VIDEO MODAL - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 재생 버튼 */
+
+    .video_play {
+        width: clamp(48px, 8vw, 64px);
+    }
+
+    /* 영상 모달 */
+
+    .video_modal {
+        padding: 16px;
+    }
+
+    .video_modal_inner {
+        width: min(100%, 1440px, calc((100vh - 96px) * var(--video-ratio)));
+
+        width: min(100%, 1440px, calc((100dvh - 96px) * var(--video-ratio)));
+    }
+}
+
+/* ========================================
+   VIDEO MODAL - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .video_play,
+    .video_close {
+        transition: none;
+    }
+
+    .video_trigger:hover .video_play,
+    .video_trigger:focus-visible .video_play {
+        transform: translate(-50%, -50%);
+    }
+
+    .video_modal::backdrop,
+    .video_modal_inner {
+        animation: none;
+    }
+}

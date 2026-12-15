@@ -1,0 +1,33 @@
+:root {
+    background-color: var(--subColor200);
+
+    --mainEng-font: "Pretendard";
+    --mainKor-font: "Pretendard";
+
+    --mainBg: #2b2ff2;
+    --mainBg100: #4b4c7d;
+
+    --subColor100: #1a1a1a;
+    --subColor200: #f5f5f5;
+    --subColor300: #707070;
+
+    /* 기본 폰트 설정 */
+    font-family: var(--mainKor-font);
+    font-size: 16px;
+
+    /* 폰트를 부드럽게 렌더링하기 위한 속성  */
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* 아이폰 가로 모드에서 글씨 확대 금지 */
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 800px) {
+    :root {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+}

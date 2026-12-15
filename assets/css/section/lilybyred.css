@@ -1,0 +1,894 @@
+/* ========================================
+   LILYBYRED - 기본 레이아웃
+======================================== */
+
+.lilybyred_page {
+    --detail-side: clamp(100px, 10vw, 144px);
+}
+
+.lilybyred {
+    position: relative;
+    width: 100%;
+    padding: 210px 0 60px;
+}
+
+.lilybyred_page .lilybyred_inner {
+    position: relative;
+    min-width: 0;
+
+    width: calc(100% - var(--detail-side) - var(--detail-side));
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   LILYBYRED - 프로젝트 제목
+======================================== */
+
+.detail_title {
+    margin-bottom: 80px;
+}
+
+.detail_title h1 {
+    margin: 0;
+}
+
+.detail_title h1 img {
+    display: block;
+
+    width: clamp(150px, 10.5vw, 200px);
+    height: auto;
+}
+
+.detail_title p {
+    margin: 8px 0 0;
+
+    color: var(--subColor300);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ========================================
+   LILYBYRED - GRID 레이아웃
+======================================== */
+
+.lilybyred_grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 29.2%)
+        minmax(0, 29.2%)
+        minmax(0, 1fr);
+
+    column-gap: 3%;
+    row-gap: 60px;
+
+    align-items: start;
+}
+
+.lilybyred_grid > div {
+    min-width: 0;
+}
+
+/* ========================================
+   LILYBYRED - 이미지 배치
+======================================== */
+
+/* 01. Main & Promotion */
+
+.lilybyred_main {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* 02. New Color */
+
+.lilybyred_new {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* 03. Gift & Notice */
+
+.lilybyred_gift {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* 봄을 만나봄 타이틀 */
+
+.lilybyred_title_visual {
+    grid-column: 2 / 4;
+    grid-row: 2;
+
+    align-self: end;
+}
+
+/* 이미지 공통 설정 */
+
+.lilybyred_grid img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+/* 이미지 위 작은 설명 */
+
+.visual_caption {
+    margin: 0 0 10px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--subColor300);
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   LILYBYRED - 프로젝트 설명
+======================================== */
+
+.work_info {
+    grid-column: 3;
+    grid-row: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 48px;
+
+    margin-left: clamp(16px, 2.3vw, 44px);
+
+    min-width: 0;
+}
+
+.info_block h2 {
+    margin: 0 0 6px;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.info_block p {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   LILYBYRED - 컬러 팔레트
+======================================== */
+
+.color_palette {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.color_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.color_chip {
+    display: block;
+
+    width: clamp(70px, 5.2vw, 100px);
+    aspect-ratio: 1;
+
+    border-radius: 26%;
+
+    background-color: var(--chip-color);
+}
+
+.color_item p {
+    font-size: 14px;
+    color: var(--subColor100);
+}
+
+/* ========================================
+   LILYBYRED - TYPOGRAPHY
+======================================== */
+
+.typography_list {
+    width: 100%;
+}
+
+.typography_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+    padding: 12px 0;
+
+    border-bottom: 1px solid #aaa;
+}
+
+.typography_item:last-child {
+    border-bottom: none;
+}
+
+/* SVG 폰트 견본 */
+
+.typography_item .type_sample {
+    display: block;
+
+    width: auto;
+    height: auto;
+    max-width: 50%;
+
+    flex-shrink: 0;
+}
+
+/* 폰트 이름 */
+
+.typography_item span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--subColor300);
+
+    text-align: right;
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   LILYBYRED - VIEW FULL DESIGN
+======================================== */
+
+.full_design {
+    width: 100%;
+    margin-top: 80px;
+}
+
+.full_design_btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 56px;
+    box-sizing: border-box;
+
+    gap: 12px;
+    padding: 10px 20px;
+
+    border: 1px solid var(--mainBg);
+    border-radius: 999px;
+
+    background-color: transparent;
+    color: var(--mainBg);
+
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+/* 버튼 텍스트 */
+
+.full_design_btn span {
+    min-width: 0;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+/* 화살표 SVG */
+
+.full_design_btn img {
+    display: block;
+
+    width: 24px;
+    height: auto;
+
+    flex-shrink: 0;
+
+    transition:
+        filter 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* 버튼 Hover */
+
+.full_design_btn:hover {
+    background-color: var(--mainBg);
+    color: #fff;
+}
+
+/* Hover 시 흰색 화살표 */
+
+.full_design_btn:hover img {
+    filter: brightness(0) invert(1);
+    transform: translate(3px, -3px);
+}
+
+.full_design_btn:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   LILYBYRED - 매거진 목업
+======================================== */
+
+.lilybyred_mockup {
+    width: 100%;
+    margin-top: 80px;
+}
+
+.lilybyred_mockup img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   LILYBYRED - 오른쪽 고정 메뉴
+   ROMAND와 동일한 설정
+======================================== */
+
+.detail_nav {
+    position: fixed;
+
+    top: 50%;
+    right: max(calc(var(--detail-side) / 2), calc((100% - 1440px) / 4));
+
+    transform: translate(50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 16px;
+
+    z-index: 900;
+
+    pointer-events: none;
+}
+
+/* BACK 버튼 */
+
+.detail_back {
+    display: block;
+
+    width: 100%;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--mainBg);
+
+    color: var(--mainBg);
+
+    font-size: 16px;
+    font-weight: 400;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    pointer-events: auto;
+}
+
+.detail_back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* 프로젝트 이동 메뉴 */
+
+.detail_nav_list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.detail_nav_list a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(80px, 5.2vw, 100px);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+
+    border-radius: 50%;
+    background-color: #fff;
+
+    color: var(--mainBg);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+
+    text-align: center;
+    text-decoration: none;
+
+    pointer-events: auto;
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+/* Hover 및 현재 페이지 */
+
+.detail_nav_list a:hover,
+.detail_nav_list a.active {
+    background-color: var(--mainBg);
+    color: #fff;
+}
+
+.detail_nav_list a:focus-visible,
+.detail_back:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   LILYBYRED - 푸터
+======================================== */
+
+.lilybyred_page #footer {
+    position: relative;
+
+    width: 100%;
+    padding: 0 0 36px;
+}
+
+.lilybyred_page #footer .footer_inner {
+    width: calc(100% - var(--detail-side) - var(--detail-side));
+    max-width: 1440px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    border-top: 1px solid var(--mainBg);
+    padding-top: 32px;
+}
+
+.lilybyred_page #footer p {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   LILYBYRED - 등장 모션
+======================================== */
+
+.detail_title {
+    animation: lilybyredIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lilybyred_main {
+    animation: lilybyredIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: 0.15s;
+}
+
+.lilybyred_new {
+    animation: lilybyredIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: 0.25s;
+}
+
+.work_info {
+    animation: lilybyredIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: 0.35s;
+}
+
+@keyframes lilybyredIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   LILYBYRED - 태블릿 반응형
+   1280px 이하
+
+   제목
+   → 목업
+   → 프로젝트 설명
+   → VIEW FULL DESIGN
+   → Main / New Color
+   → Gift / Title
+======================================== */
+
+@media (max-width: 1280px) {
+    .lilybyred {
+        padding: 160px 0 60px;
+    }
+
+    /* 전체 컨테이너를 6열 Grid로 변경 */
+
+    .lilybyred_page .lilybyred_inner {
+        display: grid;
+
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+
+        column-gap: 24px;
+        row-gap: 48px;
+
+        align-items: start;
+    }
+
+    /* 기존 Grid 내부 요소를
+       상위 Grid에서 직접 배치 */
+
+    .lilybyred_grid {
+        display: contents;
+    }
+
+    /* 01. 프로젝트 제목 */
+
+    .detail_title {
+        grid-column: 1 / -1;
+        grid-row: 1;
+
+        margin-bottom: 0;
+    }
+
+    /* 02. 매거진 목업 */
+
+    .lilybyred_mockup {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        margin-top: 0;
+    }
+
+    /* 03. 프로젝트 설명 */
+
+    .work_info {
+        grid-column: 1 / -1;
+        grid-row: 3;
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 32px;
+        margin-left: 0;
+    }
+
+    /* OVERVIEW / TYPOGRAPHY 전체 너비 */
+
+    .work_info .info_block:first-child,
+    .work_info .info_block:last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* 04. VIEW FULL DESIGN */
+
+    .full_design {
+        grid-column: 1 / -1;
+        grid-row: 4;
+
+        margin-top: 0;
+    }
+
+    /* 05. Main & Promotion */
+
+    .lilybyred_main {
+        grid-column: 1 / 4;
+        grid-row: 5;
+    }
+
+    /* 06. New Color */
+
+    .lilybyred_new {
+        grid-column: 4 / 7;
+        grid-row: 5;
+    }
+
+    /* 07. Gift & Notice */
+
+    .lilybyred_gift {
+        display: block;
+
+        grid-column: 1 / 3;
+        grid-row: 6;
+    }
+
+    /* 08. 타이틀 그래픽 */
+
+    .lilybyred_title_visual {
+        display: block;
+
+        grid-column: 3 / 7;
+        grid-row: 6;
+
+        align-self: end;
+    }
+
+    /* 이미지 설명 */
+
+    .visual_caption {
+        font-size: 14px;
+    }
+
+    /* 프로젝트 설명 폰트 */
+
+    .info_block h2 {
+        font-size: 20px;
+    }
+
+    .info_block p {
+        font-size: 16px;
+    }
+
+    /* 컬러 팔레트 */
+
+    .color_item p {
+        font-size: 14px;
+    }
+
+    .color_palette {
+        gap: 12px;
+    }
+
+    /* 타이포그래피 */
+
+    .typography_item {
+        gap: 8px;
+    }
+
+    .typography_item .type_sample {
+        max-width: 45%;
+    }
+
+    .typography_item span {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    /* VIEW FULL DESIGN 버튼 */
+
+    .full_design_btn {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .full_design_btn img {
+        width: 20px;
+    }
+
+    /* 푸터 */
+
+    .lilybyred_page #footer .footer_inner {
+        flex-wrap: wrap;
+
+        gap: 12px 24px;
+    }
+
+    .lilybyred_page #footer p {
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   LILYBYRED - 오른쪽 고정 메뉴
+   1100px 이하
+======================================== */
+
+@media (max-width: 1100px) {
+    .detail_nav {
+        gap: 12px;
+    }
+
+    .detail_nav_list {
+        gap: 12px;
+    }
+
+    .detail_nav_list a {
+        width: 76px;
+        font-size: 14px;
+    }
+
+    .detail_back {
+        font-size: 14px;
+        padding-bottom: 12px;
+    }
+}
+
+/* ========================================
+   LILYBYRED - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 오른쪽 메뉴 공간 확보 */
+
+    .lilybyred_page .lilybyred_inner,
+    .lilybyred_page #footer .footer_inner {
+        width: calc(100% - 124px);
+        margin-left: 24px;
+        margin-right: 100px;
+    }
+
+    /* 오른쪽 고정 메뉴 */
+
+    .detail_nav {
+        right: 50px;
+        gap: 10px;
+    }
+
+    .detail_nav_list {
+        gap: 10px;
+    }
+
+    .detail_nav_list a {
+        width: 76px;
+        font-size: 14px;
+    }
+
+    .detail_back {
+        font-size: 14px;
+        padding-bottom: 10px;
+    }
+
+    /* 메인 레이아웃 */
+
+    .lilybyred {
+        padding: 130px 0 48px;
+    }
+
+    /* 전체 콘텐츠 1열 배치 */
+
+    .lilybyred_page .lilybyred_inner {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 36px;
+    }
+
+    /* 프로젝트 제목 */
+
+    .detail_title h1 img {
+        width: 140px;
+    }
+
+    .detail_title p {
+        font-size: 16px;
+    }
+
+    /* 프로젝트 설명 */
+
+    .work_info {
+        display: flex;
+        flex-direction: column;
+
+        gap: 28px;
+    }
+
+    /* Main & Promotion */
+
+    .lilybyred_main {
+        grid-column: 1;
+        grid-row: 5;
+    }
+
+    /* New Color */
+
+    .lilybyred_new {
+        grid-column: 1;
+        grid-row: 6;
+    }
+
+    /* 모바일에서만 Gift / Title 숨김 */
+
+    .lilybyred_gift,
+    .lilybyred_title_visual {
+        display: none;
+    }
+
+    /* 이미지 설명 */
+
+    .visual_caption {
+        margin-bottom: 8px;
+    }
+
+    /* 컬러 팔레트 */
+
+    .color_chip {
+        width: 64px;
+    }
+
+    /* VIEW FULL DESIGN */
+
+    .full_design_btn {
+        min-height: 44px;
+
+        gap: 8px;
+        padding: 8px 12px;
+
+        font-size: 14px;
+    }
+
+    .full_design_btn img {
+        width: 16px;
+    }
+
+    /* 푸터 */
+
+    .lilybyred_page #footer {
+        padding-bottom: 24px;
+    }
+
+    .lilybyred_page #footer .footer_inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding-top: 24px;
+    }
+
+    .lilybyred_page #footer p {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ========================================
+   LILYBYRED - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .detail_title,
+    .lilybyred_main,
+    .lilybyred_new,
+    .work_info {
+        animation: none;
+    }
+
+    .detail_nav_list a,
+    .full_design_btn,
+    .full_design_btn img {
+        transition: none;
+    }
+
+    .full_design_btn:hover img {
+        transform: none;
+    }
+}

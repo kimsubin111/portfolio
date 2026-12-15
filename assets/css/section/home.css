@@ -1,0 +1,447 @@
+/* ========================================
+   HOME - 기본 레이아웃
+======================================== */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: max(650px, 56.1vw);
+
+    background-color: #f5f5f5;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero img {
+    display: block;
+    height: auto;
+}
+
+/* ========================================
+   HOME - 배경 그래픽
+======================================== */
+
+.hero_bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero_bg img {
+    position: absolute;
+}
+
+/* 전체 배경 원근 그리드 */
+
+.hero_bg .main_grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+/* 왼쪽 하프톤 */
+
+.hero_bg .halftone_left {
+    width: 12.97%;
+    top: 16%;
+    left: 0;
+}
+
+/* 오른쪽 상단 하프톤 */
+
+.hero_bg .halftone_right_top {
+    width: 11.77%;
+    top: 3%;
+    right: 0;
+}
+
+/* 오른쪽 하단 하프톤 */
+
+.hero_bg .halftone_right_bottom {
+    width: 10.68%;
+    bottom: 0;
+    right: 0;
+}
+
+/* ========================================
+   HOME - 중앙 메인 그래픽
+======================================== */
+
+.hero_visual {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1920 / 1077;
+    transform: translateY(-50%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero_visual img {
+    position: absolute;
+}
+
+/* 중앙 원형 하프톤 */
+
+.hero_visual .globe2 {
+    width: 25.36%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+/* 블루 글리치 */
+
+.hero_visual .glitch {
+    width: 50.57%;
+    top: 21%;
+    left: 17.5%;
+    z-index: 2;
+}
+
+/* 왼쪽 회색 라인 */
+
+.hero_visual .gray2 {
+    width: 6.51%;
+    top: 34%;
+    left: 24%;
+    z-index: 3;
+}
+
+/* 검은색 라인 */
+
+.hero_visual .black {
+    width: 5.47%;
+    top: 37%;
+    left: 26.3%;
+    z-index: 4;
+}
+
+/* 실버 메탈 오브제 */
+
+.hero_visual .main_silver {
+    width: 94%;
+    top: 26%;
+    left: 2.4%;
+    z-index: 5;
+}
+
+/* OBSERVER 메인 로고 */
+
+.hero_visual .main_logo {
+    position: absolute;
+    width: 85%;
+    top: 25%;
+    left: 8%;
+    margin: 0;
+    z-index: 6;
+}
+
+.hero_visual .main_logo img {
+    position: static;
+    width: 100%;
+}
+
+/* 오른쪽 회색 라인 */
+
+.hero_visual .gray {
+    width: 8.44%;
+    top: 64%;
+    left: 57.5%;
+    z-index: 7;
+}
+
+/* 실버 별 */
+
+.hero_visual .silver_star {
+    width: 4.95%;
+    top: 40%;
+    left: 19.5%;
+    z-index: 8;
+}
+
+/* 블루 별 */
+
+.hero_visual .blue_star {
+    width: 3.65%;
+    top: 28%;
+    left: 71%;
+    z-index: 8;
+}
+
+/* ========================================
+   HOME - 컨테이너 내부 요소
+======================================== */
+
+.hero_inner {
+    position: absolute;
+    inset: 0;
+    margin: 0 auto;
+    z-index: 3;
+}
+
+/* 왼쪽 상단 텍스트 */
+
+.hero_inner .perception {
+    position: absolute;
+    top: 22%;
+    left: 0;
+}
+
+.perception strong {
+    display: block;
+
+    font-size: clamp(14px, 0.94vw, 18px);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.perception p {
+    margin: 4px 0 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #999;
+
+    font-size: clamp(14px, 0.83vw, 16px);
+    line-height: 1.5;
+}
+
+/* 오른쪽 상단 바코드 */
+
+.hero_inner .barcode {
+    position: absolute;
+    width: 16.6%;
+    top: 21%;
+    right: 0;
+}
+
+/* 왼쪽 하단 텍스트 */
+
+.hero_inner .exploration {
+    position: absolute;
+    bottom: 18%;
+    left: 0;
+}
+
+.exploration p {
+    margin: 0 0 4px;
+
+    font-size: clamp(14px, 0.94vw, 18px);
+    line-height: 1.4;
+    letter-spacing: 4px;
+}
+
+.exploration img {
+    width: clamp(160px, 15.1vw, 290px);
+    max-width: 100%;
+}
+
+/* 오른쪽 하단 지구본 */
+
+.hero_inner .globe_wrap {
+    position: absolute;
+    width: 12.22%;
+    bottom: 24%;
+    right: 0;
+    text-align: center;
+}
+
+.globe_wrap .globe {
+    width: 100%;
+}
+
+.globe_wrap p {
+    margin: 24px 0 0;
+
+    color: var(--mainBg);
+
+    font-size: clamp(14px, 0.83vw, 16px);
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* ========================================
+   HOME - 푸터
+======================================== */
+
+.home_page {
+    position: relative;
+}
+
+.home_page #footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 0 32px;
+    z-index: 10;
+}
+
+.home_page .footer_inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+}
+
+.home_page .footer_inner p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   HOME - 태블릿 반응형
+   1200px 이하
+======================================== */
+
+@media (max-width: 1200px) {
+    /* 왼쪽 하단 텍스트 */
+
+    .exploration p {
+        letter-spacing: 3px;
+    }
+
+    /* 오른쪽 하단 지구본 */
+
+    .hero_inner .globe_wrap {
+        width: 15%;
+    }
+
+    .globe_wrap p {
+        margin-top: 16px;
+        white-space: normal;
+    }
+
+    /* 푸터 */
+
+    .home_page .footer_inner {
+        flex-wrap: wrap;
+        gap: 12px 24px;
+    }
+
+    .home_page .footer_inner p {
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   HOME - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 왼쪽 상단 텍스트 */
+
+    .hero_inner .perception {
+        max-width: 72%;
+    }
+
+    .perception strong {
+        font-size: 16px;
+    }
+
+    .perception p {
+        font-size: 14px;
+        padding-bottom: 8px;
+    }
+
+    /* 오른쪽 상단 바코드 */
+
+    .hero_inner .barcode {
+        width: 20%;
+    }
+
+    /* 왼쪽 하단 텍스트 */
+
+    .hero_inner .exploration {
+        max-width: 62%;
+    }
+
+    .exploration p {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .exploration img {
+        width: clamp(160px, 30vw, 220px);
+        max-width: 100%;
+    }
+
+    /* 오른쪽 하단 지구본 */
+
+    .hero_inner .globe_wrap {
+        width: min(25%, 130px);
+    }
+
+    .globe_wrap p {
+        margin-top: 12px;
+
+        font-size: 14px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* 푸터 */
+
+    .home_page #footer {
+        padding-bottom: 24px;
+    }
+
+    .home_page .footer_inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+    .home_page .footer_inner p {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ========================================
+   HOME - 소형 모바일 반응형
+   480px 이하
+======================================== */
+
+@media (max-width: 480px) {
+    /* 왼쪽 상단 텍스트 */
+
+    .perception p {
+        margin-top: 6px;
+    }
+
+    /* 왼쪽 하단 텍스트 */
+
+    .exploration p {
+        letter-spacing: 1.5px;
+    }
+
+    /* 오른쪽 하단 지구본 */
+
+    .hero_inner .globe_wrap {
+        width: 30%;
+    }
+
+    .globe_wrap p {
+        margin-top: 10px;
+    }
+
+    /* 푸터 */
+
+    .home_page .footer_inner p {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+}

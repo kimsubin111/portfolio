@@ -1,0 +1,206 @@
+/* ========================================
+   HEADER - 공통 설정
+======================================== */
+
+#header {
+    --header-edge: max(12.5%, calc((100% - 1440px) / 2));
+    --header-gap: 48px;
+    --contact-width: 4.75em;
+    --projects-width: 5em;
+
+    /* fixed 부모의 stacking context를 제거 */
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+
+    z-index: auto;
+    background: transparent;
+    pointer-events: none;
+}
+
+#header .header_inner {
+    position: static;
+    z-index: auto;
+
+    height: 100px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   HEADER - 로고 색상 반전
+======================================== */
+
+.header_logo_layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1001;
+
+    mix-blend-mode: difference;
+    pointer-events: none;
+}
+
+.header_logo_layer .container {
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+}
+
+.header_logo_layer .logo {
+    display: inline-block;
+
+    pointer-events: auto;
+}
+
+.header_logo_layer .logo img {
+    display: block;
+
+    width: 64px;
+    height: auto;
+
+    filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   HEADER - GNB 독립 고정 및 색상 반전
+======================================== */
+
+#header .gnb {
+    position: static;
+    z-index: auto;
+
+    display: flex;
+    gap: var(--header-gap);
+
+    pointer-events: none;
+}
+
+#header .gnb a {
+    position: fixed;
+
+    top: 50px;
+    transform: translateY(-50%);
+
+    z-index: 1000;
+
+    display: block;
+
+    font-size: 16px;
+    white-space: nowrap;
+
+    color: #fff;
+    text-decoration: none;
+
+    mix-blend-mode: difference;
+    pointer-events: auto;
+}
+
+/* 오른쪽부터 CONTACT / PROJECTS / ABOUT 배치 */
+
+#header .gnb a:nth-child(3) {
+    right: var(--header-edge);
+}
+
+#header .gnb a:nth-child(2) {
+    right: calc(var(--header-edge) + var(--contact-width) + var(--header-gap));
+}
+
+#header .gnb a:nth-child(1) {
+    right: calc(
+        var(--header-edge) + var(--contact-width) + var(--projects-width) + var(--header-gap) +
+            var(--header-gap)
+    );
+}
+
+/* ========================================
+   HEADER - HOVER / FOCUS / 현재 페이지
+   블루 컬러에는 반전 효과를 적용하지 않음
+======================================== */
+
+#header .gnb a:hover,
+#header .gnb a:focus-visible,
+#header .gnb a.active,
+#header .gnb a[aria-current="page"] {
+    color: var(--mainBg);
+    mix-blend-mode: normal;
+}
+
+#header .gnb a.active,
+#header .gnb a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* ========================================
+   HEADER - 태블릿 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    #header {
+        --header-edge: 24px;
+        --header-gap: 24px;
+
+        --contact-width: 5em;
+        --projects-width: 5.5em;
+    }
+
+    #header .gnb a {
+        font-size: 14px;
+    }
+
+    .header_logo_layer .logo img {
+        width: 56px;
+    }
+}
+
+/* ========================================
+   HEADER - 모바일 반응형
+   480px 이하
+======================================== */
+
+@media (max-width: 480px) {
+    #header {
+        --header-gap: 12px;
+    }
+
+    #header .gnb a {
+        font-size: 14px;
+    }
+
+    .header_logo_layer .logo img {
+        width: 48px;
+    }
+
+    #header .gnb a.active,
+    #header .gnb a[aria-current="page"] {
+        text-underline-offset: 4px;
+    }
+}
+
+/* ========================================
+   HEADER - 소형 모바일 반응형
+   360px 이하
+======================================== */
+
+@media (max-width: 360px) {
+    #header {
+        --header-gap: 8px;
+    }
+
+    .header_logo_layer .logo img {
+        width: 40px;
+    }
+}

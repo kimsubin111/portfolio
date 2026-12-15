@@ -1,0 +1,636 @@
+/* ========================================
+   CONTACT - 기본 레이아웃
+======================================== */
+
+.contact_page {
+    position: relative;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #f5f5f5;
+    color: var(--subColor100);
+}
+
+.contact_page #main {
+    position: relative;
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+}
+
+.contact {
+    position: relative;
+    width: 100%;
+
+    padding: clamp(112px, 7.3vw, 140px) 0 clamp(44px, 5vw, 96px);
+
+    overflow-x: clip;
+}
+
+/* ========================================
+   CONTACT - 실버 배경 그래픽
+======================================== */
+
+.contact_decor {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.contact_decor img {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+/* 왼쪽 상단 메탈 */
+
+.contact_top {
+    width: 17%;
+    max-width: 330px;
+
+    top: 0;
+    left: -3%;
+}
+
+/* 오른쪽 하단 메탈 */
+
+.contact_bottom {
+    width: 24%;
+    max-width: 460px;
+
+    right: -2%;
+    bottom: -1%;
+}
+
+/* ========================================
+   CONTACT - 콘텐츠 레이아웃
+======================================== */
+
+.contact_inner {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+}
+
+/* ========================================
+   CONTACT - 왼쪽 지구본
+======================================== */
+
+.contact_visual {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+}
+
+.contact_globe {
+    position: relative;
+
+    left: -3%;
+
+    width: 126%;
+    max-width: 920px;
+    height: auto;
+
+    display: block;
+
+    user-select: none;
+    pointer-events: none;
+
+    animation: contactGlobeIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes contactGlobeIn {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   CONTACT - 오른쪽 연락처 영역
+======================================== */
+
+.contact_info {
+    --row-gap: clamp(36px, 3.5vw, 68px);
+
+    width: 86%;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--row-gap);
+
+    min-width: 0;
+}
+
+/* ========================================
+   CONTACT - 각 정보 영역
+======================================== */
+
+.contact_row {
+    position: relative;
+
+    min-height: clamp(132px, 10vw, 190px);
+    min-width: 0;
+
+    display: grid;
+    grid-template-rows: auto 1fr;
+
+    padding: 16px 0 12px clamp(32px, 4vw, 78px);
+
+    border-left: 1px solid #aaa;
+}
+
+/* ========================================
+   CONTACT - 제목
+======================================== */
+
+.contact_title h2 {
+    margin: 0;
+
+    font-size: clamp(26px, 1.9vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: -0.03em;
+}
+
+.contact_title p {
+    margin: 4px 0 0;
+
+    font-size: clamp(16px, 1.1vw, 21px);
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--mainBg);
+}
+
+/* ========================================
+   CONTACT - 연락처 링크
+======================================== */
+
+.contact_links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding-left: 33%;
+
+    min-width: 0;
+}
+
+.contact_links a {
+    width: fit-content;
+    max-width: 100%;
+
+    color: var(--subColor100);
+
+    font-size: clamp(14px, 0.95vw, 18px);
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition: color 0.3s ease;
+}
+
+/* 링크 호버 */
+
+.contact_links a:hover,
+.contact_links a:focus-visible {
+    color: var(--mainBg);
+}
+
+.contact_links a:focus-visible {
+    outline: 1px solid var(--mainBg);
+    outline-offset: 5px;
+}
+
+/* ========================================
+   CONTACT - SOCIAL
+======================================== */
+
+.social_links {
+    display: grid;
+
+    grid-template-columns:
+        minmax(70px, 24%)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    column-gap: 24px;
+    padding-left: 8%;
+}
+
+.social_links span {
+    font-size: clamp(14px, 0.95vw, 18px);
+    line-height: 1.5;
+
+    color: #888;
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   CONTACT - 가로 구분선
+======================================== */
+
+.contact_row:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    top: calc(100% + var(--row-gap) / 2);
+    left: 28px;
+    right: 0;
+
+    height: 1px;
+
+    background-color: #aaa;
+
+    transform-origin: left center;
+
+    pointer-events: none;
+
+    animation: contactLineIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes contactLineIn {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ========================================
+   CONTACT - 블루 별
+======================================== */
+
+.contact_star {
+    position: absolute;
+
+    top: calc(100% + var(--row-gap) / 2);
+    left: -1px;
+
+    width: 32px;
+    height: auto;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    animation: contactStarIn 1s ease both;
+
+    animation-delay: calc(var(--delay, 0s) + 0.2s);
+}
+
+@keyframes contactStarIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ========================================
+   CONTACT - 순차 등장 모션
+======================================== */
+
+.contact_row:nth-child(1) {
+    --delay: 0.15s;
+}
+
+.contact_row:nth-child(2) {
+    --delay: 0.35s;
+}
+
+.contact_row:nth-child(3) {
+    --delay: 0.55s;
+}
+
+.contact_title,
+.contact_links {
+    animation: contactTextIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: var(--delay, 0s);
+}
+
+.contact_links {
+    animation-delay: calc(var(--delay, 0s) + 0.15s);
+}
+
+@keyframes contactTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   CONTACT - 푸터
+======================================== */
+
+.contact_page #footer {
+    position: relative;
+
+    width: 100%;
+    padding-bottom: 36px;
+
+    background-color: transparent;
+
+    z-index: auto;
+}
+
+.contact_page #footer .footer_inner {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    padding-top: 32px;
+    border-top: 1px solid var(--mainBg);
+
+    z-index: auto;
+}
+
+.contact_page #footer p {
+    position: relative;
+    z-index: 2;
+
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   CONTACT - 태블릿 반응형
+   1024px 이하
+======================================== */
+
+@media (max-width: 1024px) {
+    /* 콘텐츠 레이아웃 */
+
+    .contact_inner {
+        grid-template-columns:
+            minmax(0, 45%)
+            minmax(0, 55%);
+    }
+
+    .contact_info {
+        width: 100%;
+    }
+
+    .contact_row {
+        padding-left: 40px;
+    }
+
+    /* 연락처 링크 */
+
+    .contact_links {
+        padding-left: 20%;
+    }
+
+    .social_links {
+        padding-left: 0;
+        column-gap: 16px;
+    }
+
+    /* 실버 배경 */
+
+    .contact_top {
+        width: 19%;
+    }
+
+    .contact_bottom {
+        width: 28%;
+    }
+
+    /* 푸터 */
+
+    .contact_page #footer .footer_inner {
+        flex-wrap: wrap;
+
+        gap: 12px 24px;
+    }
+
+    .contact_page #footer p {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   CONTACT - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 기본 레이아웃 */
+
+    .contact {
+        padding: 120px 0 80px;
+    }
+
+    .contact_inner {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 40px;
+    }
+
+    /* 지구본 */
+
+    .contact_globe {
+        left: 0;
+
+        width: min(125%, 560px);
+        max-width: none;
+    }
+
+    /* 연락처 영역 */
+
+    .contact_info {
+        --row-gap: 48px;
+
+        width: 100%;
+    }
+
+    .contact_row {
+        min-height: 150px;
+
+        padding: 12px 0 12px 28px;
+
+        row-gap: 16px;
+    }
+
+    /* 제목 */
+
+    .contact_title h2 {
+        font-size: 26px;
+    }
+
+    .contact_title p {
+        font-size: 16px;
+    }
+
+    /* 연락처 링크 */
+
+    .contact_links {
+        padding-left: 0;
+
+        gap: 12px;
+    }
+
+    .contact_links a {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* SOCIAL */
+
+    .social_links {
+        grid-template-columns:
+            80px
+            minmax(0, 1fr);
+
+        column-gap: 14px;
+        row-gap: 12px;
+    }
+
+    .social_links span {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* 블루 별 */
+
+    .contact_star {
+        width: 24px;
+    }
+
+    /* 실버 배경 */
+
+    .contact_top {
+        width: 28%;
+        left: -10%;
+    }
+
+    .contact_bottom {
+        width: 38%;
+        right: -10%;
+    }
+
+    /* 푸터 */
+
+    .contact_page #footer {
+        padding-bottom: 24px;
+    }
+
+    .contact_page #footer .footer_inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding-top: 24px;
+    }
+
+    .contact_page #footer p {
+        font-size: 14px;
+        letter-spacing: 1px;
+
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ========================================
+   CONTACT - 소형 모바일 반응형
+   480px 이하
+======================================== */
+
+@media (max-width: 480px) {
+    /* 연락처 가로 공간 확보 */
+
+    .contact_row {
+        padding-left: 20px;
+    }
+
+    /* SOCIAL */
+
+    .social_links {
+        grid-template-columns:
+            72px
+            minmax(0, 1fr);
+
+        column-gap: 10px;
+    }
+
+    /* 푸터 */
+
+    .contact_page #footer p {
+        letter-spacing: 0.5px;
+    }
+}
+
+/* ========================================
+   CONTACT - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .contact_globe,
+    .contact_title,
+    .contact_links,
+    .contact_star,
+    .contact_row::after {
+        animation: none;
+    }
+
+    .contact_links a {
+        transition: none;
+    }
+}

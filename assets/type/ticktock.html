@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="stylesheet" href="../css/setting/font.css" />
+        <link rel="stylesheet" href="../css/setting/vars.css" />
+        <link rel="stylesheet" href="../css/setting/reset.css" />
+        <link rel="stylesheet" href="../css/setting/common.css" />
+
+        <link rel="stylesheet" href="../css/section/header.css" />
+        <link rel="stylesheet" href="../css/section/ticktock.css" />
+        <link rel="stylesheet" href="../css/section/video_modal.css" />
+
+        <title>TICK TOCK | OBSERVER.</title>
+    </head>
+
+    <body class="ticktock_page">
+        <!-- HEADER LOGO -->
+
+        <div class="header_logo_layer">
+            <div class="container">
+                <a href="../../index.html" class="logo">
+                    <img src="../img/logo.svg" alt="OBSERVER." />
+                </a>
+            </div>
+        </div>
+
+        <!-- HEADER -->
+
+        <header id="header">
+            <div class="container header_inner">
+                <nav class="gnb" aria-label="주 메뉴">
+                    <a href="about.html">ABOUT</a>
+                    <a href="projects.html" class="active">PROJECTS</a>
+                    <a href="contact.html">CONTACT</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 오른쪽 고정 메뉴 -->
+
+        <aside class="detail_nav">
+            <a href="projects.html" class="detail_back">← BACK</a>
+
+            <nav class="detail_nav_list" aria-label="영상 프로젝트">
+                <a href="ticktock.html" class="active" aria-current="page"> TICK TOCK </a>
+
+                <a href="cellfusionc.html">
+                    <span>Cell<br />Fusion C</span>
+                </a>
+
+                <a href="hybeAudition.html">
+                    <span>HYBE<br />GLOBAL<br />AUDITION</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+
+        <main id="main">
+            <section class="ticktock" aria-labelledby="project_title">
+                <div class="container ticktock_inner">
+                    <!-- 프로젝트 제목 -->
+
+                    <div class="detail_title">
+                        <h1 id="project_title">TICK TOCK</h1>
+                        <p>KINETIC TYPOGRAPHY · PERSONAL PROJECT</p>
+                    </div>
+
+                    <div class="ticktock_grid">
+                        <!-- 영상 썸네일 -->
+
+                        <div class="ticktock_video">
+                            <button
+                                type="button"
+                                class="video_trigger"
+                                data-video-src="../img/ticktock.mp4"
+                                data-video-title="TICK TOCK"
+                                data-video-ratio="1.7777777778"
+                                aria-label="TICK TOCK 영상 재생"
+                                aria-haspopup="dialog"
+                                aria-controls="video_modal"
+                            >
+                                <img src="../img/ticktockPlay.webp" alt="" />
+
+                                <span class="video_play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+
+                        <!-- 프로젝트 설명 -->
+
+                        <div class="work_info">
+                            <!-- OVERVIEW -->
+
+                            <div class="info_block">
+                                <h2>OVERVIEW</h2>
+                                <p>
+                                    음악의 가사와 리듬을 시각적으로 표현한 키네틱 타이포그래피
+                                    영상입니다. 강렬한 컬러와 텍스트의 움직임을 활용해 역동적인
+                                    분위기를 전달하고자 했습니다.
+                                </p>
+                            </div>
+
+                            <!-- TOOLS -->
+
+                            <div class="info_block">
+                                <h2>TOOLS</h2>
+                                <p>
+                                    Adobe Premiere Pro 2025<br />
+                                    Adobe After Effects 2025
+                                </p>
+                            </div>
+
+                            <!-- PERIOD -->
+
+                            <div class="info_block">
+                                <h2>PERIOD</h2>
+                                <p>5 Days</p>
+                            </div>
+
+                            <!-- ROLE -->
+
+                            <div class="info_block">
+                                <h2>ROLE</h2>
+                                <p>100%</p>
+                            </div>
+
+                            <!-- DURATION -->
+
+                            <div class="info_block">
+                                <h2>DURATION</h2>
+                                <p>00:30</p>
+                            </div>
+
+                            <!-- COLOR PALETTE -->
+
+                            <div class="info_block">
+                                <h2>COLOR PALETTE</h2>
+
+                                <div class="color_palette">
+                                    <div class="color_item">
+                                        <span
+                                            class="color_chip"
+                                            style="--chip-color: #840000"
+                                        ></span>
+                                        <p>#840000</p>
+                                    </div>
+
+                                    <div class="color_item">
+                                        <span
+                                            class="color_chip"
+                                            style="--chip-color: #000000"
+                                        ></span>
+                                        <p>#000000</p>
+                                    </div>
+
+                                    <div class="color_item">
+                                        <span
+                                            class="color_chip"
+                                            style="--chip-color: #ffffff"
+                                        ></span>
+                                        <p>#FFFFFF</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TYPOGRAPHY -->
+
+                            <div class="info_block">
+                                <h2>TYPOGRAPHY</h2>
+
+                                <div class="typography_list">
+                                    <div class="typography_item">
+                                        <img src="../img/a2z.svg" alt="" />
+                                        <span>A2Z</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KEY FRAMES -->
+
+                        <section class="keyframes" aria-labelledby="keyframes_title">
+                            <h2 id="keyframes_title">KEY FRAMES</h2>
+
+                            <div class="keyframes_grid">
+                                <img
+                                    src="../img/ticktockKeyframe1.webp"
+                                    alt="붉은 배경의 파편화된 한글 타이포그래피"
+                                    loading="lazy"
+                                />
+
+                                <img
+                                    src="../img/ticktockKeyframe3.webp"
+                                    alt="검은 배경의 디지털 타이머"
+                                    loading="lazy"
+                                />
+
+                                <img
+                                    src="../img/ticktockKeyframe2.webp"
+                                    alt="붉은 서울 실루엣과 한글 타이포그래피"
+                                    loading="lazy"
+                                />
+
+                                <img
+                                    src="../img/ticktockKeyframe4.webp"
+                                    alt="검은 배경의 흰색 TICK TOCK 타이포그래피"
+                                    loading="lazy"
+                                />
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 노트북 목업 -->
+
+                    <div class="ticktock_mockup">
+                        <img
+                            src="../img/ticktock.webp"
+                            alt="TICK TOCK 영상의 노트북 목업"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+
+        <footer id="footer">
+            <div class="container footer_inner">
+                <p>GRAPHIC &amp; DIGITAL DESIGN PORTFOLIO</p>
+                <p>© 2026 KIM SUBIN.</p>
+            </div>
+        </footer>
+
+        <!-- 공통 VIDEO MODAL -->
+
+        <dialog id="video_modal" class="video_modal" aria-label="프로젝트 영상">
+            <div class="video_modal_inner">
+                <button type="button" class="video_close" aria-label="영상 닫기" autofocus>
+                    ×
+                </button>
+
+                <video
+                    class="modal_video"
+                    controls
+                    playsinline
+                    preload="none"
+                    aria-label="프로젝트 영상"
+                ></video>
+
+                <p class="video_error" role="status" hidden>
+                    영상을 불러올 수 없습니다. 파일 경로를 확인해 주세요.
+                </p>
+            </div>
+        </dialog>
+
+        <script src="../js/common.js"></script>
+        <script src="../js/video_modal.js"></script>
+        <script src="../js/mEffect.js"></script>
+    </body>
+</html>

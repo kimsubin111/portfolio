@@ -1,0 +1,813 @@
+/* ========================================
+   BIGHIT MUSIC - 기본 레이아웃
+======================================== */
+
+.bighit_page {
+    --detail-side: clamp(100px, 10vw, 144px);
+
+    background-color: #f5f5f5;
+}
+
+.bighit {
+    position: relative;
+    width: 100%;
+
+    padding: 210px 0 48px;
+}
+
+.bighit_page .bighit_inner {
+    position: relative;
+
+    width: calc(100% - var(--detail-side) - var(--detail-side));
+    max-width: 1440px;
+    min-width: 0;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 62.5%)
+        minmax(0, 1fr);
+
+    grid-template-rows: auto auto auto auto auto;
+
+    column-gap: 5.5%;
+    row-gap: 72px;
+
+    align-items: start;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 프로젝트 제목
+======================================== */
+
+.detail_title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    margin-bottom: 8px;
+}
+
+.detail_title h1 {
+    margin: 0;
+
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.detail_title p {
+    margin: 8px 0 0;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    color: var(--subColor300);
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 메인 웹사이트 화면
+======================================== */
+
+.bighit_main_visual {
+    grid-column: 1;
+    grid-row: 2;
+
+    min-width: 0;
+}
+
+/* 이미지 공통 설정 */
+
+.bighit_main_visual img,
+.bighit_screens img,
+.bighit_mockup img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 세부 웹사이트 화면
+======================================== */
+
+.bighit_screens {
+    grid-column: 1;
+    grid-row: 3;
+
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 프로젝트 설명
+======================================== */
+
+.work_info {
+    grid-column: 2;
+    grid-row: 2 / 4;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 48px;
+
+    min-width: 0;
+}
+
+.info_block {
+    min-width: 0;
+}
+
+.info_block h2 {
+    margin: 0 0 6px;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.info_block p {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 컬러 팔레트
+   3열 2행 구성
+======================================== */
+
+.color_palette {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: min(100%, 332px);
+
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.color_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 8px;
+}
+
+.color_chip {
+    display: block;
+
+    width: 100%;
+    max-width: 100px;
+
+    aspect-ratio: 1;
+
+    border-radius: 26%;
+
+    background-color: var(--chip-color);
+}
+
+.color_item p {
+    font-size: 14px;
+    color: var(--subColor100);
+
+    text-align: center;
+}
+
+/* ========================================
+   BIGHIT MUSIC - TYPOGRAPHY
+======================================== */
+
+.typography_list {
+    width: 100%;
+}
+
+.typography_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+    padding: 12px 0;
+
+    border-bottom: 1px solid #aaa;
+}
+
+.typography_item:last-child {
+    border-bottom: none;
+}
+
+/* SVG 폰트 견본 */
+
+.typography_item .type_sample {
+    display: block;
+
+    width: auto;
+    height: auto;
+    max-width: 50%;
+
+    flex-shrink: 0;
+}
+
+/* 폰트 이름 */
+
+.typography_item span {
+    font-size: 14px;
+    font-weight: 400;
+
+    color: var(--subColor300);
+
+    text-align: right;
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BIGHIT MUSIC - VISIT WEBSITE
+======================================== */
+
+.website_link {
+    grid-column: 1 / -1;
+    grid-row: 4;
+
+    width: 100%;
+
+    margin-top: 48px;
+}
+
+.website_btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 56px;
+    box-sizing: border-box;
+
+    gap: 12px;
+    padding: 10px 20px;
+
+    border: 1px solid var(--mainBg);
+    border-radius: 999px;
+
+    background-color: transparent;
+    color: var(--mainBg);
+
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+/* 버튼 텍스트 */
+
+.website_btn span {
+    min-width: 0;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* 화살표 SVG */
+
+.website_btn img {
+    display: block;
+
+    width: 24px;
+    height: auto;
+
+    flex-shrink: 0;
+
+    transition:
+        filter 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* 버튼 Hover */
+
+.website_btn:hover {
+    background-color: var(--mainBg);
+    color: #fff;
+}
+
+/* Hover 시 흰색 화살표 */
+
+.website_btn:hover img {
+    filter: brightness(0) invert(1);
+    transform: translate(3px, -3px);
+}
+
+/* 키보드 접근성 */
+
+.website_btn:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   BIGHIT MUSIC - PC 목업
+======================================== */
+
+.bighit_mockup {
+    grid-column: 1 / -1;
+    grid-row: 5;
+
+    width: 100%;
+
+    margin-top: 18px;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 오른쪽 고정 메뉴
+======================================== */
+
+.detail_nav {
+    position: fixed;
+
+    top: 50%;
+    right: max(calc(var(--detail-side) / 2), calc((100% - 1440px) / 4));
+
+    transform: translate(50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: clamp(80px, 5.2vw, 100px);
+
+    z-index: 900;
+
+    pointer-events: none;
+}
+
+/* BACK 버튼 */
+
+.detail_back {
+    display: block;
+
+    width: 100%;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--mainBg);
+
+    color: var(--mainBg);
+
+    font-size: 16px;
+    font-weight: 400;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    pointer-events: auto;
+}
+
+.detail_back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.detail_back:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 푸터
+======================================== */
+
+.bighit_page #footer {
+    position: relative;
+
+    width: 100%;
+
+    padding: 0 0 36px;
+}
+
+.bighit_page #footer .footer_inner {
+    width: calc(100% - var(--detail-side) - var(--detail-side));
+    max-width: 1440px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    border-top: 1px solid var(--mainBg);
+    padding-top: 32px;
+}
+
+.bighit_page #footer p {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 3px;
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BIGHIT MUSIC - 등장 모션
+======================================== */
+
+.detail_title {
+    animation: bighitIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bighit_main_visual,
+.work_info,
+.bighit_screens {
+    animation: bighitIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bighit_main_visual {
+    animation-delay: 0.15s;
+}
+
+.work_info {
+    animation-delay: 0.25s;
+}
+
+.bighit_screens {
+    animation-delay: 0.35s;
+}
+
+@keyframes bighitIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   BIGHIT MUSIC - 태블릿 반응형
+   1280px 이하
+======================================== */
+
+@media (max-width: 1280px) {
+    .bighit {
+        padding: 160px 0 48px;
+    }
+
+    /* 전체 레이아웃 */
+
+    .bighit_page .bighit_inner {
+        grid-template-columns:
+            minmax(0, 58%)
+            minmax(0, 1fr);
+
+        column-gap: 4%;
+        row-gap: 48px;
+    }
+
+    /* 프로젝트 제목 */
+
+    .detail_title {
+        margin-bottom: 0;
+    }
+
+    .detail_title h1 {
+        font-size: 32px;
+    }
+
+    /* 세부 웹사이트 화면 */
+
+    .bighit_screens {
+        gap: 16px;
+    }
+
+    /* 프로젝트 설명 */
+
+    .work_info {
+        gap: 32px;
+    }
+
+    .info_block h2 {
+        font-size: 20px;
+    }
+
+    .info_block p {
+        font-size: 16px;
+    }
+
+    /* 컬러 팔레트 */
+
+    .color_palette {
+        gap: 12px;
+    }
+
+    .color_chip {
+        max-width: 80px;
+    }
+
+    .color_item p {
+        font-size: 14px;
+    }
+
+    /* 타이포그래피 */
+
+    .typography_item {
+        gap: 8px;
+    }
+
+    .typography_item .type_sample {
+        max-width: 45%;
+    }
+
+    /* VISIT WEBSITE */
+
+    .website_link {
+        margin-top: 32px;
+    }
+
+    .website_btn {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .website_btn img {
+        width: 20px;
+    }
+
+    /* PC 목업 */
+
+    .bighit_mockup {
+        margin-top: 16px;
+    }
+
+    /* 푸터 */
+
+    .bighit_page #footer .footer_inner {
+        flex-wrap: wrap;
+
+        gap: 12px 24px;
+    }
+
+    .bighit_page #footer p {
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   BIGHIT MUSIC - 오른쪽 메뉴
+   1100px 이하
+======================================== */
+
+@media (max-width: 1100px) {
+    .detail_nav {
+        width: 76px;
+    }
+
+    .detail_back {
+        font-size: 14px;
+        padding-bottom: 12px;
+    }
+}
+
+/* ========================================
+   BIGHIT MUSIC - 좁은 태블릿
+   1024px 이하
+
+   프로젝트 제목
+   → 메인 웹사이트 화면
+   → 프로젝트 설명
+   → VISIT WEBSITE
+   → 세부 웹사이트 화면
+   → PC 목업
+======================================== */
+
+@media (max-width: 1024px) {
+    /* 전체 콘텐츠 1열 배치 */
+
+    .bighit_page .bighit_inner {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+
+        row-gap: 48px;
+    }
+
+    /* 메인 웹사이트 화면 */
+
+    .bighit_main_visual {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    /* 프로젝트 설명 */
+
+    .work_info {
+        grid-column: 1;
+        grid-row: 3;
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 32px;
+    }
+
+    /* OVERVIEW / TYPOGRAPHY 전체 너비 */
+
+    .work_info .info_block:first-child,
+    .work_info .info_block:last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* VISIT WEBSITE */
+
+    .website_link {
+        grid-row: 4;
+        margin-top: 0;
+    }
+
+    /* 세부 웹사이트 화면 */
+
+    .bighit_screens {
+        grid-column: 1;
+        grid-row: 5;
+    }
+
+    /* PC 목업 */
+
+    .bighit_mockup {
+        grid-row: 6;
+        margin-top: 0;
+    }
+}
+
+/* ========================================
+   BIGHIT MUSIC - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 오른쪽 메뉴 공간 확보 */
+
+    .bighit_page .bighit_inner,
+    .bighit_page #footer .footer_inner {
+        width: calc(100% - 124px);
+
+        margin-left: 24px;
+        margin-right: 100px;
+    }
+
+    /* 오른쪽 고정 메뉴 */
+
+    .detail_nav {
+        right: 50px;
+    }
+
+    .detail_back {
+        padding-bottom: 10px;
+    }
+
+    /* 메인 레이아웃 */
+
+    .bighit {
+        padding: 130px 0 48px;
+    }
+
+    .bighit_page .bighit_inner {
+        row-gap: 36px;
+    }
+
+    /* 프로젝트 제목 */
+
+    .detail_title h1 {
+        font-size: 28px;
+    }
+
+    /* 프로젝트 설명 */
+
+    .work_info {
+        display: flex;
+        flex-direction: column;
+
+        gap: 28px;
+    }
+
+    /* 컬러 팔레트 */
+
+    .color_palette {
+        width: min(100%, 216px);
+    }
+
+    .color_chip {
+        max-width: 64px;
+    }
+
+    /* VISIT WEBSITE */
+
+    .website_btn {
+        min-height: 44px;
+
+        gap: 8px;
+        padding: 8px 12px;
+
+        font-size: 14px;
+    }
+
+    .website_btn img {
+        width: 16px;
+    }
+
+    /* 세부 웹사이트 화면 */
+
+    .bighit_screens {
+        gap: 12px;
+    }
+
+    /* 푸터 */
+
+    .bighit_page #footer {
+        padding-bottom: 24px;
+    }
+
+    .bighit_page #footer .footer_inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding-top: 24px;
+    }
+
+    .bighit_page #footer p {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* ========================================
+   BIGHIT MUSIC - 소형 모바일
+   480px 이하
+======================================== */
+
+@media (max-width: 480px) {
+    /* 웹사이트 화면을 한 장씩 크게 표시 */
+
+    .bighit_screens {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* 컬러 팔레트 간격 조정 */
+
+    .color_palette {
+        column-gap: 8px;
+    }
+}
+
+/* ========================================
+   BIGHIT MUSIC - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .detail_title,
+    .bighit_main_visual,
+    .work_info,
+    .bighit_screens {
+        animation: none;
+    }
+
+    .website_btn,
+    .website_btn img {
+        transition: none;
+    }
+
+    .website_btn:hover img {
+        transform: none;
+    }
+}

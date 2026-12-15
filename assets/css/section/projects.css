@@ -1,0 +1,824 @@
+/* ========================================
+   PROJECTS - 기본 레이아웃
+======================================== */
+
+.projects_page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #f5f5f5;
+}
+
+.projects_page #main {
+    position: relative;
+    flex: 1;
+    z-index: auto;
+    overflow-anchor: none;
+}
+
+.projects {
+    position: relative;
+    width: 100%;
+    padding: 170px 0 80px;
+    overflow-x: clip;
+}
+
+/* ========================================
+   PROJECTS - 실버 배경 그래픽
+======================================== */
+
+.project_decor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.project_decor img {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.project_top {
+    width: 28%;
+    max-width: 540px;
+    top: 140px;
+    left: -17%;
+}
+
+.project_bottom {
+    width: 30%;
+    max-width: 580px;
+    right: -3%;
+    bottom: -5vw;
+}
+
+/* ========================================
+   PROJECTS - 제목
+======================================== */
+
+.projects_title {
+    display: flex;
+    align-items: center;
+
+    gap: 32px;
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid #999;
+}
+
+.projects_title h1 {
+    margin: 0;
+
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.project_count {
+    font-size: 18px;
+    color: #777;
+}
+
+/* ========================================
+   PROJECTS - 필터
+======================================== */
+
+.projects_filter {
+    display: flex;
+    align-items: center;
+
+    gap: 120px;
+    padding: 24px 0;
+
+    border-bottom: 1px solid #999;
+}
+
+.projects_filter h2 {
+    margin: 0;
+
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.filter_list {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.filter_list button {
+    padding: 8px 18px;
+
+    border: 1px solid #999;
+    border-radius: 999px;
+
+    background-color: transparent;
+    color: var(--subColor100);
+
+    font-family: inherit;
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s,
+        border-color 0.3s,
+        color 0.3s;
+}
+
+.filter_list button:hover {
+    color: var(--mainBg);
+    border-color: var(--mainBg);
+}
+
+.filter_list button.active {
+    background-color: #191919;
+    border-color: #191919;
+    color: #fff;
+}
+
+.filter_list button:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   PROJECTS - 기본 프로젝트 목록 (ALL)
+======================================== */
+
+.projects_list {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: clamp(24px, 6.5vw, 128px);
+    row-gap: 88px;
+
+    margin-top: 64px;
+}
+
+.project_item {
+    min-width: 0;
+}
+
+.project_item[hidden] {
+    display: none;
+}
+
+.project_item a {
+    display: block;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.project_item a:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 6px;
+}
+
+/* ========================================
+   PROJECTS - 썸네일
+======================================== */
+
+.project_thumb {
+    position: relative;
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    background-color: #e5e5e5;
+    overflow: hidden;
+}
+
+.project_thumb img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+/* ========================================
+   PROJECTS - 프로젝트 정보
+======================================== */
+
+.project_info {
+    margin-top: 16px;
+}
+
+.project_info h3 {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    transition: color 0.3s;
+}
+
+.project_info p {
+    margin: 4px 0 0;
+
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #777;
+}
+
+/* ========================================
+   PROJECTS - ALL 호버 인터랙션
+======================================== */
+
+.project_item a:hover .project_thumb img,
+.project_item a:focus-visible .project_thumb img {
+    transform: scale(1.04);
+}
+
+.project_item a:hover .project_info h3,
+.project_item a:focus-visible .project_info h3 {
+    color: var(--mainBg);
+}
+
+/* ========================================
+   PROJECTS - 3D 카드 인터랙션
+======================================== */
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* 카드 모션 설정 */
+
+    .projects_list.is-stack {
+        --card-angle: -45deg;
+        --card-lift: -48px;
+        --motion-speed: 1.2s;
+
+        position: relative;
+        display: block;
+
+        width: min(100%, var(--stage-width, 960px));
+        height: clamp(420px, 36vw, 620px);
+
+        margin: 48px auto 0;
+
+        perspective: 1100px;
+        overflow: visible;
+    }
+
+    /* STEP 01 - 카드가 겹쳐진 상태 */
+
+    .projects_list.is-stack .project_item {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+
+        width: min(48%, 440px);
+        margin: 0;
+
+        z-index: var(--card-z, 1);
+
+        transform: translate(-50%, -50%) translateX(0%) translateY(var(--stack-y, 0px))
+            scale(var(--stack-scale, 1)) rotateY(0deg);
+
+        transform-origin: center;
+        transform-style: preserve-3d;
+
+        transition: transform var(--motion-speed) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .projects_list.is-stack .project_item[hidden] {
+        display: none;
+    }
+
+    .projects_list.is-stack .project_item a {
+        position: relative;
+        display: block;
+
+        transform: translateY(0);
+
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 카드 모서리 및 그림자 */
+
+    .projects_list.is-stack .project_thumb {
+        border-radius: 12px;
+        overflow: hidden;
+
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+        backface-visibility: hidden;
+    }
+
+    /* 기존 썸네일 확대 효과 제거 */
+
+    .projects_list.is-stack .project_thumb img,
+    .projects_list.is-stack .project_item a:hover .project_thumb img,
+    .projects_list.is-stack .project_item a:focus-visible .project_thumb img {
+        transform: none;
+    }
+
+    /* STEP 02 - 마우스 접근 시 카드 펼치기 */
+
+    .projects_list.is-stack.is-expanded .project_item {
+        transform: translate(-50%, -50%) translateX(var(--spread-x, 0%)) translateY(0) scale(1)
+            rotateY(var(--card-angle));
+    }
+
+    /* ====================================
+       STEP 03 - 개별 카드 호버
+
+       마우스와 키보드 포커스 분리
+       두 카드 동시 상승 방지
+    ==================================== */
+
+    .projects_list.is-stack.is-expanded.is-pointer-mode .project_item:hover a,
+    .projects_list.is-stack.is-expanded:not(.is-pointer-mode) .project_item:has(a:focus-visible) a {
+        transform: translateY(var(--card-lift));
+    }
+
+    /* 키보드 사용 시에만 포커스 카드 우선 표시 */
+
+    .projects_list.is-stack:not(.is-pointer-mode) .project_item:has(a:focus-visible) {
+        z-index: 20;
+    }
+
+    /* 카드 상단 제목 */
+
+    .projects_list.is-stack .project_info {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+
+        width: max-content;
+        max-width: 100%;
+
+        margin: 0;
+        padding: 8px 18px;
+
+        border: 1px solid var(--mainBg);
+        border-radius: 999px;
+
+        background-color: #f5f5f5;
+
+        text-align: center;
+        opacity: 0;
+
+        transform: translate(-50%, -70%);
+        pointer-events: none;
+
+        transition:
+            opacity 0.7s ease,
+            transform 0.7s ease;
+    }
+
+    .projects_list.is-stack .project_info h3 {
+        margin: 0;
+
+        color: var(--mainBg);
+
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .projects_list.is-stack .project_info p {
+        display: none;
+    }
+
+    /* 현재 활성화된 카드의 제목만 표시 */
+
+    .projects_list.is-stack.is-expanded.is-pointer-mode .project_item:hover .project_info,
+    .projects_list.is-stack.is-expanded:not(.is-pointer-mode)
+        .project_item:has(a:focus-visible)
+        .project_info {
+        opacity: 1;
+        transform: translate(-50%, -100%);
+    }
+
+    /* 카드가 한 장일 경우 */
+
+    .projects_list.is-stack.is-single .project_item,
+    .projects_list.is-stack.is-single.is-expanded .project_item {
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* ========================================
+   PROJECTS - 푸터
+======================================== */
+
+.projects_page #footer {
+    position: relative;
+    width: 100%;
+
+    padding-bottom: 36px;
+
+    background-color: transparent;
+    z-index: auto;
+}
+
+.projects_page #footer .footer_inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    border-top: 1px solid var(--mainBg);
+    padding-top: 32px;
+}
+
+.projects_page #footer p {
+    margin: 0;
+
+    font-size: 14px;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   PROJECTS - 태블릿 반응형
+   1024px 이하
+======================================== */
+
+@media (max-width: 1024px) {
+    .projects {
+        padding: 160px 0 100px;
+    }
+
+    .projects_title h1 {
+        font-size: 32px;
+    }
+
+    .projects_filter {
+        gap: 64px;
+    }
+
+    .filter_list {
+        gap: 16px;
+    }
+
+    .projects_list {
+        column-gap: 40px;
+        row-gap: 64px;
+
+        margin-top: 64px;
+    }
+
+    .project_info h3 {
+        font-size: 20px;
+    }
+
+    .project_info p {
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   PROJECTS - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 기본 레이아웃 */
+
+    .projects {
+        padding: 130px 0 80px;
+    }
+
+    /* 프로젝트 제목 */
+
+    .projects_title {
+        gap: 16px;
+        padding-bottom: 16px;
+    }
+
+    .projects_title h1 {
+        font-size: 28px;
+    }
+
+    .project_count {
+        font-size: 14px;
+    }
+
+    /* 필터 영역 */
+
+    .projects_filter {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .projects_filter h2 {
+        font-size: 20px;
+    }
+
+    .filter_list {
+        flex-wrap: wrap;
+
+        gap: 8px;
+        max-width: 100%;
+    }
+
+    /* 모바일 최소 폰트 14px 적용 */
+
+    .filter_list button {
+        font-size: 14px;
+        line-height: 1.4;
+
+        min-height: 44px;
+        box-sizing: border-box;
+
+        padding: 8px 12px;
+    }
+
+    /* 프로젝트 목록 */
+
+    .projects_list {
+        grid-template-columns: 1fr;
+
+        row-gap: 48px;
+        margin-top: 40px;
+    }
+
+    .project_info {
+        margin-top: 12px;
+    }
+
+    /* 실버 배경 그래픽 */
+
+    .project_top {
+        width: 35%;
+        top: 100px;
+        left: -24%;
+    }
+
+    .project_bottom {
+        width: 40%;
+        right: -10%;
+        bottom: -5vw;
+    }
+
+    /* 푸터 */
+
+    .projects_page #footer {
+        padding-bottom: 24px;
+    }
+
+    .projects_page #footer .footer_inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding-top: 24px;
+    }
+
+    .projects_page #footer p {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ========================================
+   PROJECTS - 구분선
+======================================== */
+
+.projects_title,
+.projects_filter {
+    position: relative;
+    border-bottom-color: transparent;
+}
+
+.projects_title::after,
+.projects_filter::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+
+    width: 100%;
+    height: 1px;
+
+    background-color: #999;
+    z-index: 0;
+
+    transform: scaleX(1);
+    transform-origin: left center;
+
+    pointer-events: none;
+}
+
+/* 위쪽 선 - 전체 화면 */
+
+.projects_title::after {
+    left: calc(50% - 50vw);
+    width: 100vw;
+}
+
+/* 아래쪽 선 - 컨테이너 왼쪽부터 화면 끝까지 */
+
+.projects_filter::after {
+    left: 0;
+    width: calc(50% + 50vw);
+}
+
+/* ========================================
+   PROJECTS - 레이어 순서
+======================================== */
+
+.projects_page #main .container,
+.projects_page #footer .container {
+    z-index: auto;
+    isolation: auto;
+}
+
+.projects_title h1,
+.project_count,
+.projects_filter h2,
+.filter_list,
+.projects_page #footer p,
+.projects_list {
+    position: relative;
+    z-index: 2;
+}
+
+/* ========================================
+   PROJECTS - 필터 전환 모션
+======================================== */
+
+/* STEP 01 - 제목과 필터 사라짐 : 0.25초 */
+
+.projects.is-filter-out .projects_title h1,
+.projects.is-filter-out .project_count,
+.projects.is-filter-out .projects_filter h2,
+.projects.is-filter-out .filter_list {
+    animation: filterOut 0.25s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes filterOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+/* STEP 02 - 구분선 축소 : 0.5초 */
+
+.projects.is-filter-out .projects_title::after,
+.projects.is-filter-out .projects_filter::after {
+    animation: lineOut 0.5s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes lineOut {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* STEP 03 - 사진이 아래로 사라짐 : 0.9초 */
+
+.projects.is-filter-out .projects_list {
+    animation: cardsOut 0.9s cubic-bezier(0.4, 0, 0.6, 1) both;
+
+    pointer-events: none;
+}
+
+@keyframes cardsOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+}
+
+/* ========================================
+   PROJECTS - 등장 모션
+======================================== */
+
+/* 제목 및 필터 등장 : 0.7초 */
+
+.projects.is-filter-in .projects_title h1,
+.projects.is-filter-in .project_count,
+.projects.is-filter-in .projects_filter h2,
+.projects.is-filter-in .filter_list {
+    animation: filterIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes filterIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 구분선 확장 : 0.9초 */
+
+.projects.is-filter-in .projects_title::after,
+.projects.is-filter-in .projects_filter::after {
+    animation: lineIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lineIn {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* 사진이 아래에서 위로 등장 : 0.9초 */
+
+.projects.is-filter-in .projects_list {
+    animation: cardsIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    pointer-events: none;
+}
+
+@keyframes cardsIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   PROJECTS - 대각선 이동 방지
+======================================== */
+
+.projects_list.is-switching .project_item,
+.projects_list.is-switching .project_item a,
+.projects_list.is-switching .project_info,
+.projects_list.is-switching .project_thumb img {
+    transition: none !important;
+}
+
+/* ========================================
+   PROJECTS - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .project_thumb img,
+    .project_info h3,
+    .filter_list button {
+        transition: none;
+    }
+
+    .project_item a:hover .project_thumb img,
+    .project_item a:focus-visible .project_thumb img {
+        transform: none;
+    }
+
+    .projects_title h1,
+    .project_count,
+    .projects_filter h2,
+    .filter_list,
+    .projects_title::after,
+    .projects_filter::after {
+        animation: none !important;
+    }
+
+    .projects.is-filter-out .projects_list,
+    .projects.is-filter-in .projects_list {
+        animation: none !important;
+    }
+}

@@ -1,0 +1,750 @@
+/* ========================================
+   TICK TOCK - 기본 레이아웃
+======================================== */
+
+.ticktock_page {
+    --detail-side: clamp(100px, 10vw, 144px);
+
+    background-color: #f5f5f5;
+}
+
+.ticktock {
+    position: relative;
+    width: 100%;
+    padding: 210px 0 60px;
+}
+
+.ticktock_page .ticktock_inner {
+    position: relative;
+    min-width: 0;
+
+    width: calc(100% - var(--detail-side) - var(--detail-side));
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   TICK TOCK - 프로젝트 제목
+======================================== */
+
+.detail_title {
+    margin-bottom: 80px;
+}
+
+.detail_title h1 {
+    margin: 0;
+
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.detail_title p {
+    margin: 8px 0 0;
+
+    color: var(--subColor300);
+    font-size: 16px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   TICK TOCK - 작업물 GRID
+======================================== */
+
+.ticktock_grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 62.5%)
+        minmax(0, 1fr);
+
+    grid-template-rows: auto 1fr;
+
+    column-gap: 5.5%;
+    row-gap: 80px;
+
+    align-items: start;
+}
+
+/* 왼쪽 영상 */
+
+.ticktock_video {
+    grid-column: 1;
+    grid-row: 1;
+
+    min-width: 0;
+}
+
+/* 오른쪽 프로젝트 설명 */
+
+.work_info {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+/* 왼쪽 하단 키프레임 */
+
+.keyframes {
+    grid-column: 1;
+    grid-row: 2;
+
+    min-width: 0;
+}
+
+/* ========================================
+   TICK TOCK - KEY FRAMES
+======================================== */
+
+.keyframes {
+    border-top: 1px solid #999;
+    padding-top: 64px;
+}
+
+.keyframes h2 {
+    margin: 0 0 20px;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.keyframes_grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.keyframes_grid img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+    background-color: #000;
+}
+
+/* ========================================
+   TICK TOCK - 프로젝트 설명
+======================================== */
+
+.work_info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 48px;
+
+    min-width: 0;
+}
+
+.info_block {
+    min-width: 0;
+}
+
+.info_block h2 {
+    margin: 0 0 6px;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.info_block p {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   TICK TOCK - 컬러 팔레트
+======================================== */
+
+.color_palette {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.color_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.color_chip {
+    display: block;
+
+    width: clamp(70px, 5.2vw, 100px);
+    aspect-ratio: 1;
+
+    border-radius: 26%;
+
+    background-color: var(--chip-color);
+}
+
+.color_item p {
+    font-size: 14px;
+    color: var(--subColor100);
+}
+
+/* ========================================
+   TICK TOCK - TYPOGRAPHY
+======================================== */
+
+.typography_list {
+    width: 100%;
+}
+
+.typography_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+    padding: 12px 0;
+
+    border-bottom: 1px solid #aaa;
+}
+
+.typography_item:last-child {
+    border-bottom: none;
+}
+
+/* 폰트 견본 */
+
+.typography_item .type_sample {
+    display: block;
+
+    width: auto;
+    height: auto;
+    max-width: 50%;
+    min-width: 0;
+
+    flex-shrink: 0;
+
+    font-size: 16px;
+
+    overflow-wrap: anywhere;
+}
+
+/* 폰트 이름 */
+
+.typography_item span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--subColor300);
+
+    text-align: right;
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   TICK TOCK - 노트북 목업
+======================================== */
+
+.ticktock_mockup {
+    width: 100%;
+    margin-top: 110px;
+}
+
+.ticktock_mockup img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   TICK TOCK - 오른쪽 고정 메뉴
+======================================== */
+
+.detail_nav {
+    position: fixed;
+
+    top: 50%;
+    right: max(calc(var(--detail-side) / 2), calc((100% - 1440px) / 4));
+
+    transform: translate(50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 16px;
+
+    z-index: 900;
+
+    pointer-events: none;
+}
+
+/* BACK 버튼 */
+
+.detail_back {
+    display: block;
+
+    width: 100%;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--mainBg);
+
+    color: var(--mainBg);
+
+    font-size: 16px;
+    font-weight: 400;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    pointer-events: auto;
+}
+
+.detail_back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* 영상 프로젝트 이동 메뉴 */
+
+.detail_nav_list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.detail_nav_list a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(80px, 5.2vw, 100px);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+
+    padding: 4px;
+
+    border-radius: 50%;
+    background-color: #fff;
+
+    color: var(--mainBg);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+
+    text-align: center;
+    text-decoration: none;
+
+    pointer-events: auto;
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+.detail_nav_list a:hover,
+.detail_nav_list a.active {
+    background-color: var(--mainBg);
+    color: #fff;
+}
+
+.detail_nav_list a:focus-visible,
+.detail_back:focus-visible {
+    outline: 2px solid var(--mainBg);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   TICK TOCK - 푸터
+======================================== */
+
+.ticktock_page #footer {
+    position: relative;
+
+    width: 100%;
+    padding: 0 0 36px;
+}
+
+.ticktock_page #footer .footer_inner {
+    width: calc(100% - var(--detail-side) - var(--detail-side));
+    max-width: 1440px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    border-top: 1px solid var(--mainBg);
+    padding-top: 32px;
+}
+
+.ticktock_page #footer p {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   TICK TOCK - 등장 모션
+======================================== */
+
+.detail_title {
+    animation: ticktockIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ticktock_video {
+    animation: ticktockIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: 0.15s;
+}
+
+.work_info {
+    animation: ticktockIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: 0.25s;
+}
+
+.keyframes {
+    animation: ticktockIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    animation-delay: 0.35s;
+}
+
+@keyframes ticktockIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   TICK TOCK - 태블릿 반응형
+   1280px 이하
+======================================== */
+
+@media (max-width: 1280px) {
+    .ticktock {
+        padding: 160px 0 60px;
+    }
+
+    .detail_title {
+        margin-bottom: 48px;
+    }
+
+    .detail_title h1 {
+        font-size: 32px;
+    }
+
+    .ticktock_grid {
+        grid-template-columns:
+            minmax(0, 58%)
+            minmax(0, 1fr);
+
+        column-gap: 4%;
+        row-gap: 48px;
+    }
+
+    .keyframes {
+        padding-top: 40px;
+    }
+
+    .keyframes h2,
+    .info_block h2 {
+        font-size: 20px;
+    }
+
+    .keyframes_grid {
+        gap: 16px;
+    }
+
+    .work_info {
+        gap: 32px;
+    }
+
+    .info_block p {
+        font-size: 16px;
+    }
+
+    .color_item p {
+        font-size: 14px;
+    }
+
+    .color_palette {
+        gap: 12px;
+    }
+
+    .typography_item {
+        gap: 8px;
+    }
+
+    .typography_item .type_sample {
+        max-width: 45%;
+    }
+
+    .ticktock_mockup {
+        margin-top: 80px;
+    }
+
+    .ticktock_page #footer .footer_inner {
+        flex-wrap: wrap;
+        gap: 12px 24px;
+    }
+
+    .ticktock_page #footer p {
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   TICK TOCK - 오른쪽 메뉴 반응형
+   1100px 이하
+======================================== */
+
+@media (max-width: 1100px) {
+    .detail_nav,
+    .detail_nav_list {
+        gap: 12px;
+    }
+
+    .detail_nav_list a {
+        width: 76px;
+    }
+
+    .detail_back {
+        font-size: 14px;
+        padding-bottom: 12px;
+    }
+}
+
+/* ========================================
+   TICK TOCK - 좁은 태블릿
+   1024px 이하
+
+   영상 → 설명 → 키프레임 → 목업
+======================================== */
+
+@media (max-width: 1024px) {
+    .ticktock_grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+
+        row-gap: 48px;
+    }
+
+    .ticktock_video {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .work_info {
+        grid-column: 1;
+        grid-row: 2;
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 32px;
+    }
+
+    .work_info .info_block:first-child,
+    .work_info .info_block:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .keyframes {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
+
+/* ========================================
+   TICK TOCK - 모바일 반응형
+   768px 이하
+======================================== */
+
+@media (max-width: 768px) {
+    /* 오른쪽 메뉴 공간 확보 */
+
+    .ticktock_page .ticktock_inner,
+    .ticktock_page #footer .footer_inner {
+        width: calc(100% - 124px);
+
+        margin-left: 24px;
+        margin-right: 100px;
+    }
+
+    .detail_nav {
+        right: 50px;
+        gap: 10px;
+    }
+
+    .detail_nav_list {
+        gap: 10px;
+    }
+
+    .detail_nav_list a {
+        width: 76px;
+    }
+
+    .detail_back {
+        padding-bottom: 10px;
+    }
+
+    /* 메인 레이아웃 */
+
+    .ticktock {
+        padding: 130px 0 48px;
+    }
+
+    .detail_title {
+        margin-bottom: 32px;
+    }
+
+    .detail_title h1 {
+        font-size: 28px;
+    }
+
+    .ticktock_grid {
+        row-gap: 36px;
+    }
+
+    /* 프로젝트 설명 */
+
+    .work_info {
+        display: flex;
+        flex-direction: column;
+
+        gap: 28px;
+    }
+
+    /* 키프레임 */
+
+    .keyframes {
+        padding-top: 28px;
+    }
+
+    .keyframes h2 {
+        margin-bottom: 12px;
+    }
+
+    .keyframes_grid {
+        gap: 10px;
+    }
+
+    /* 컬러 팔레트 */
+
+    .color_chip {
+        width: 64px;
+    }
+
+    /* 목업 */
+
+    .ticktock_mockup {
+        margin-top: 48px;
+    }
+
+    /* 푸터 */
+
+    .ticktock_page #footer {
+        padding-bottom: 24px;
+    }
+
+    .ticktock_page #footer .footer_inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding-top: 24px;
+    }
+
+    .ticktock_page #footer p {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ========================================
+   TICK TOCK - 소형 모바일
+   480px 이하
+======================================== */
+
+@media (max-width: 480px) {
+    /* 키프레임을 한 장씩 크게 표시 */
+
+    .keyframes_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ========================================
+   TICK TOCK - 세로 공간이 부족한 화면
+======================================== */
+
+@media (max-height: 460px) {
+    .detail_nav {
+        top: 100px;
+
+        max-height: calc(100vh - 112px);
+        max-height: calc(100dvh - 112px);
+
+        transform: translateX(50%);
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        pointer-events: auto;
+        padding: 5px;
+    }
+
+    .detail_nav_list {
+        flex-shrink: 0;
+    }
+}
+
+/* ========================================
+   TICK TOCK - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .detail_title,
+    .ticktock_video,
+    .work_info,
+    .keyframes {
+        animation: none;
+    }
+
+    .detail_nav_list a {
+        transition: none;
+    }
+}

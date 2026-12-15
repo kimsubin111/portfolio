@@ -1,0 +1,135 @@
+/* ========================================
+   COMMON - 기본 설정
+======================================== */
+
+html {
+    scrollbar-gutter: stable;
+    font-size: 16px;
+}
+
+body {
+    color: var(--subColor100);
+    font-size: 16px;
+}
+
+a {
+    color: inherit;
+}
+
+/* ========================================
+   COMMON - 컨테이너
+======================================== */
+
+.container {
+    width: calc(100% - 48px);
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   COMMON - 프로젝트 상세 페이지 부제목
+======================================== */
+
+.detail_title p {
+    color: var(--subColor300);
+}
+
+/* ========================================
+   CUSTOM CURSOR - 기본 설정
+======================================== */
+
+.custom_cursor {
+    display: none;
+}
+
+/* ========================================
+   CUSTOM CURSOR - PC 환경
+======================================== */
+
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+    /* 커스텀 커서 활성화 시 기본 커서 숨김 */
+
+    html.custom_cursor_enabled:not(.video_modal_open),
+    html.custom_cursor_enabled:not(.video_modal_open) *,
+    html.custom_cursor_enabled:not(.video_modal_open) *::before,
+    html.custom_cursor_enabled:not(.video_modal_open) *::after {
+        cursor: none !important;
+    }
+
+    /* 커스텀 커서 */
+
+    .custom_cursor {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        display: block;
+
+        width: 20px;
+        height: 20px;
+
+        border-radius: 50%;
+        background-color: #fff;
+
+        mix-blend-mode: difference;
+
+        transform: translate(-50%, -50%);
+
+        pointer-events: none;
+
+        z-index: 999999;
+
+        opacity: 0;
+
+        transition:
+            width 0.3s ease,
+            height 0.3s ease,
+            opacity 0.15s ease;
+    }
+
+    /* 마우스 이동 시 표시 */
+
+    html.custom_cursor_enabled:not(.video_modal_open) .custom_cursor {
+        opacity: 1;
+    }
+
+    /* 링크 및 버튼 Hover */
+
+    .custom_cursor.active {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* 이미지 기본 드래그 방지 */
+
+    html.custom_cursor_enabled img {
+        -webkit-user-drag: none;
+    }
+
+    /* 영상 모달 실행 시 커스텀 커서 숨김 */
+
+    html.video_modal_open .custom_cursor {
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   COMMON - 모바일 반응형
+======================================== */
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   CUSTOM CURSOR - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .custom_cursor {
+        transition: none;
+    }
+}
