@@ -1,12 +1,25 @@
 /* ========================================
+   CONTACT - 스크롤바 예약 공간 제거
+======================================== */
+
+html:has(body.contact_page) {
+    scrollbar-gutter: auto;
+}
+
+/* ========================================
    CONTACT - 기본 레이아웃
 ======================================== */
 
 .contact_page {
-    position: relative;
+    --contact-vh: 100vh;
+    --contact-top-space: clamp(112px, 7.3vw, 140px);
+    --contact-bottom-space: clamp(24px, 4vh, 64px);
+    --contact-footer-reserve: 96px;
 
-    min-height: 100vh;
-    min-height: 100svh;
+    position: relative;
+    margin: 0;
+
+    min-height: var(--contact-vh);
 
     display: flex;
     flex-direction: column;
@@ -15,9 +28,17 @@
     color: var(--subColor100);
 }
 
+/* 실제 브라우저 표시 높이 적용 */
+
+@supports (height: 100dvh) {
+    .contact_page {
+        --contact-vh: 100dvh;
+    }
+}
+
 .contact_page #main {
     position: relative;
-    flex: 1;
+    flex: 1 0 auto;
 
     display: flex;
     align-items: center;
@@ -27,7 +48,9 @@
     position: relative;
     width: 100%;
 
-    padding: clamp(112px, 7.3vw, 140px) 0 clamp(44px, 5vw, 96px);
+    box-sizing: border-box;
+
+    padding: var(--contact-top-space) 0 var(--contact-bottom-space);
 
     overflow-x: clip;
 }
@@ -107,7 +130,17 @@
 
     width: 126%;
     max-width: 920px;
+
+    max-height: max(
+        180px,
+        calc(
+            var(--contact-vh) - var(--contact-top-space) - var(--contact-bottom-space) -
+                var(--contact-footer-reserve)
+        )
+    );
+
     height: auto;
+    object-fit: contain;
 
     display: block;
 
@@ -134,7 +167,7 @@
 ======================================== */
 
 .contact_info {
-    --row-gap: clamp(36px, 3.5vw, 68px);
+    --row-gap: min(clamp(36px, 3.5vw, 68px), clamp(24px, 5vh, 68px));
 
     width: 86%;
 
@@ -152,8 +185,10 @@
 .contact_row {
     position: relative;
 
-    min-height: clamp(132px, 10vw, 190px);
+    min-height: min(clamp(132px, 10vw, 190px), clamp(120px, 19vh, 190px));
+
     min-width: 0;
+    box-sizing: border-box;
 
     display: grid;
     grid-template-rows: auto 1fr;
@@ -375,6 +410,8 @@
     position: relative;
 
     width: 100%;
+    flex-shrink: 0;
+
     padding-bottom: 36px;
 
     background-color: transparent;
@@ -415,6 +452,10 @@
 ======================================== */
 
 @media (max-width: 1024px) {
+    .contact_page {
+        --contact-footer-reserve: 130px;
+    }
+
     /* 콘텐츠 레이아웃 */
 
     .contact_inner {
@@ -467,6 +508,85 @@
 }
 
 /* ========================================
+   CONTACT - 세로 높이 반응형
+   800px 이하 (노트북 및 낮은 화면)
+======================================== */
+
+@media (min-width: 769px) and (max-height: 800px) {
+    /* 상하 여백 및 푸터 공간 */
+
+    .contact_page {
+        --contact-top-space: 108px;
+        --contact-bottom-space: 24px;
+        --contact-footer-reserve: 72px;
+    }
+
+    /* 연락처 영역 간격 조정 */
+
+    .contact_info {
+        --row-gap: clamp(24px, 4vh, 36px);
+    }
+
+    .contact_row {
+        min-height: clamp(110px, 16vh, 132px);
+
+        padding-top: 8px;
+        padding-bottom: 8px;
+
+        row-gap: 6px;
+    }
+
+    /* 제목 */
+
+    .contact_title h2 {
+        font-size: clamp(26px, 1.9vw, 32px);
+    }
+
+    .contact_title p {
+        font-size: 16px;
+    }
+
+    /* 연락처 링크 */
+
+    .contact_links:not(.social_links) {
+        gap: 6px;
+    }
+
+    .contact_links a,
+    .social_links span {
+        font-size: clamp(14px, 0.95vw, 16px);
+    }
+
+    /* 블루 별 */
+
+    .contact_star {
+        width: 26px;
+    }
+
+    /* 푸터 */
+
+    .contact_page #footer {
+        padding-bottom: 20px;
+    }
+
+    .contact_page #footer .footer_inner {
+        padding-top: 24px;
+    }
+
+    .contact_page #footer p {
+        letter-spacing: 2px;
+    }
+}
+
+/* 태블릿에서 푸터가 두 줄로 바뀌는 경우 대비 */
+
+@media (min-width: 769px) and (max-width: 1024px) and (max-height: 800px) {
+    .contact_page {
+        --contact-footer-reserve: 108px;
+    }
+}
+
+/* ========================================
    CONTACT - 모바일 반응형
    768px 이하
 ======================================== */
@@ -474,14 +594,16 @@
 @media (max-width: 768px) {
     /* 기본 레이아웃 */
 
-    .contact {
-        padding: 120px 0 80px;
+    .contact_page {
+        --contact-top-space: 112px;
+        --contact-bottom-space: 32px;
+        --contact-footer-reserve: 110px;
     }
 
     .contact_inner {
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 40px;
+        gap: 24px;
     }
 
     /* 지구본 */
@@ -491,22 +613,24 @@
 
         width: min(125%, 560px);
         max-width: none;
+
+        max-height: clamp(140px, 24vh, 300px);
     }
 
     /* 연락처 영역 */
 
     .contact_info {
-        --row-gap: 48px;
+        --row-gap: 28px;
 
         width: 100%;
     }
 
     .contact_row {
-        min-height: 150px;
+        min-height: 108px;
 
-        padding: 12px 0 12px 28px;
+        padding: 8px 0 8px 28px;
 
-        row-gap: 16px;
+        row-gap: 8px;
     }
 
     /* 제목 */
@@ -524,7 +648,7 @@
     .contact_links {
         padding-left: 0;
 
-        gap: 12px;
+        gap: 8px;
     }
 
     .contact_links a {
@@ -540,7 +664,7 @@
             minmax(0, 1fr);
 
         column-gap: 14px;
-        row-gap: 12px;
+        row-gap: 8px;
     }
 
     .social_links span {

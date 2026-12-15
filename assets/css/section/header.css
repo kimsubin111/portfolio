@@ -3,7 +3,7 @@
 ======================================== */
 
 #header {
-    --header-edge: max(12.5%, calc((100% - 1440px) / 2));
+    --header-edge: max(24px, calc((100% - 1440px) / 2));
     --header-gap: 48px;
     --contact-width: 4.75em;
     --projects-width: 5em;
