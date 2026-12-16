@@ -8,7 +8,6 @@
     --contact-width: 4.75em;
     --projects-width: 5em;
 
-    /* fixed 부모의 stacking context를 제거 */
     position: absolute;
     top: 0;
     left: 0;
@@ -107,15 +106,19 @@
     pointer-events: auto;
 }
 
-/* 오른쪽부터 CONTACT / PROJECTS / ABOUT 배치 */
+/* CONTACT */
 
 #header .gnb a:nth-child(3) {
     right: var(--header-edge);
 }
 
+/* PROJECTS */
+
 #header .gnb a:nth-child(2) {
     right: calc(var(--header-edge) + var(--contact-width) + var(--header-gap));
 }
+
+/* ABOUT */
 
 #header .gnb a:nth-child(1) {
     right: calc(
@@ -126,7 +129,6 @@
 
 /* ========================================
    HEADER - HOVER / FOCUS / 현재 페이지
-   블루 컬러에는 반전 효과를 적용하지 않음
 ======================================== */
 
 #header .gnb a:hover,
@@ -134,6 +136,7 @@
 #header .gnb a.active,
 #header .gnb a[aria-current="page"] {
     color: var(--mainBg);
+
     mix-blend-mode: normal;
 }
 
@@ -144,13 +147,468 @@
 }
 
 /* ========================================
+   HEADER - 모바일 햄버거 버튼
+======================================== */
+
+#header .menu_toggle {
+    position: fixed;
+    top: 50px;
+    right: var(--header-edge);
+
+    transform: translateY(-50%);
+
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border: 0;
+
+    background: transparent;
+    color: #fff;
+
+    mix-blend-mode: difference;
+
+    z-index: 1002;
+
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* 햄버거 호버 */
+
+#header .menu_toggle:hover,
+#header .menu_toggle:focus-visible {
+    color: var(--mainBg);
+
+    mix-blend-mode: normal;
+}
+
+/* ========================================
+   HEADER - 대칭 햄버거 라인
+======================================== */
+
+.menu_toggle .menu_line,
+.mobile_menu_close .menu_line {
+    position: absolute;
+    right: 0;
+
+    display: block;
+
+    width: 32px;
+    height: 2px;
+
+    background-color: currentColor;
+
+    transform-origin: center;
+}
+
+/* 햄버거 전환 모션 */
+
+.menu_toggle .menu_line {
+    transition:
+        top 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 위쪽 라인 */
+
+.menu_toggle .menu_line:nth-child(1) {
+    top: 16px;
+
+    transform: rotate(0);
+}
+
+/* 아래쪽 라인 */
+
+.menu_toggle .menu_line:nth-child(2) {
+    top: 26px;
+
+    transform: rotate(0);
+}
+
+/* ========================================
+   HEADER - 햄버거 X 전환
+======================================== */
+
+.menu_toggle.is-opening .menu_line:nth-child(1) {
+    top: 21px;
+
+    transform: rotate(45deg);
+}
+
+.menu_toggle.is-opening .menu_line:nth-child(2) {
+    top: 21px;
+
+    transform: rotate(-45deg);
+}
+
+/* ========================================
+   HEADER - 모바일 풀스크린 메뉴
+======================================== */
+
+#mobile_menu {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+
+    width: 100%;
+    max-width: none;
+
+    height: 100%;
+    height: 100dvh;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    box-sizing: border-box;
+
+    background-color: #191919;
+    color: #f5f5f5;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* X 전환 완료 후 메뉴 등장 */
+
+#mobile_menu[open] {
+    display: block;
+
+    animation: mobileMenuIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#mobile_menu::backdrop {
+    background-color: transparent;
+}
+
+@keyframes mobileMenuIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   HEADER - 모바일 메뉴 내부 레이아웃
+======================================== */
+
+.mobile_menu_inner {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 100%;
+
+    padding: 0 24px 36px;
+
+    box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER - 모바일 메뉴 상단
+======================================== */
+
+.mobile_menu_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    height: 100px;
+}
+
+/* 모바일 메뉴 내부 로고 */
+
+.mobile_menu_logo {
+    display: inline-block;
+}
+
+.mobile_menu_logo img {
+    display: block;
+
+    width: 64px;
+    height: auto;
+
+    filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   HEADER - 모바일 메뉴 닫기 버튼
+======================================== */
+
+.mobile_menu_close {
+    position: relative;
+
+    display: block;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border: 0;
+
+    background-color: transparent;
+    color: #f5f5f5;
+
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+}
+
+.mobile_menu_close .menu_line:nth-child(1) {
+    top: 21px;
+
+    transform: rotate(45deg);
+}
+
+.mobile_menu_close .menu_line:nth-child(2) {
+    top: 21px;
+
+    transform: rotate(-45deg);
+}
+
+.mobile_menu_close:hover,
+.mobile_menu_close:focus-visible {
+    color: var(--mainBg);
+}
+
+/* ========================================
+   HEADER - 모바일 메뉴 목록
+======================================== */
+
+.mobile_gnb {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    flex: 1 0 auto;
+
+    padding: 40px 0 64px;
+}
+
+.mobile_gnb a {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 24px 0;
+
+    border-bottom: 1px solid #555;
+
+    color: #f5f5f5;
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* 메뉴 타이포그래피 */
+
+.mobile_gnb .mobile_menu_name {
+    font-size: clamp(40px, 8vw, 88px);
+    font-weight: 700;
+
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+/* 메뉴 넘버링 */
+
+.mobile_gnb .mobile_menu_num {
+    flex-shrink: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    letter-spacing: 1px;
+
+    color: #aaa;
+
+    transition: color 0.3s ease;
+}
+
+/* ========================================
+   HEADER - 모바일 메뉴 HOVER / FOCUS
+======================================== */
+
+.mobile_gnb a:hover,
+.mobile_gnb a:focus-visible,
+.mobile_gnb a.active,
+.mobile_gnb a[aria-current="page"] {
+    color: var(--mainBg);
+    border-bottom-color: var(--mainBg);
+}
+
+.mobile_gnb a:hover .mobile_menu_num,
+.mobile_gnb a:focus-visible .mobile_menu_num,
+.mobile_gnb a.active .mobile_menu_num,
+.mobile_gnb a[aria-current="page"] .mobile_menu_num {
+    color: var(--mainBg);
+}
+
+/* ========================================
+   HEADER - 모바일 메뉴 순차 등장 모션
+======================================== */
+
+#mobile_menu[open] .mobile_gnb a {
+    animation: mobileNavIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 첫 번째 메뉴는 대기 없이 즉시 등장 */
+
+#mobile_menu[open] .mobile_gnb a:nth-child(1) {
+    animation-delay: 0s;
+}
+
+#mobile_menu[open] .mobile_gnb a:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+#mobile_menu[open] .mobile_gnb a:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+#mobile_menu[open] .mobile_gnb a:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+@keyframes mobileNavIn {
+    from {
+        opacity: 0;
+
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   HEADER - 모바일 메뉴 푸터
+======================================== */
+
+.mobile_menu_footer {
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px 24px;
+
+    border-top: 1px solid var(--mainBg);
+
+    padding-top: 24px;
+}
+
+.mobile_menu_footer p {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   HEADER - 메뉴 활성화 상태
+======================================== */
+
+/* 배경 페이지 스크롤 차단 */
+
+html.mobile_menu_open,
+html.mobile_menu_open body {
+    overflow: hidden !important;
+
+    overscroll-behavior: none;
+}
+
+/* 커스텀 마우스 숨김 */
+
+html.mobile_menu_open .custom_cursor {
+    opacity: 0 !important;
+}
+
+/* 메뉴 내부에서는 기본 커서 사용 */
+
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu,
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu *,
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu *::before,
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu *::after {
+    cursor: auto !important;
+}
+
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu a,
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu button,
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu a *,
+html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
+    cursor: pointer !important;
+}
+
+/* ========================================
+   HEADER - 키보드 접근성
+======================================== */
+
+#header .menu_toggle:focus-visible,
+#mobile_menu a:focus-visible,
+#mobile_menu button:focus-visible {
+    outline: 2px solid #7779ff;
+    outline-offset: 5px;
+}
+
+/* ========================================
    HEADER - 태블릿 반응형
+   1024px 이하
+======================================== */
+
+@media (max-width: 1024px) {
+    #header {
+        --header-edge: 24px;
+        --header-gap: 24px;
+    }
+
+    /* 초기 렌더링부터 기존 GNB 숨김 */
+
+    #header .gnb {
+        display: none;
+    }
+
+    /* HTML에 배치된 햄버거 즉시 표시 */
+
+    #header .menu_toggle {
+        display: block;
+    }
+}
+
+/* ========================================
+   HEADER - 모바일 반응형
    768px 이하
 ======================================== */
 
 @media (max-width: 768px) {
     #header {
-        --header-edge: 24px;
         --header-gap: 24px;
 
         --contact-width: 5em;
@@ -161,8 +619,23 @@
         font-size: 14px;
     }
 
-    .header_logo_layer .logo img {
+    .header_logo_layer .logo img,
+    .mobile_menu_logo img {
         width: 56px;
+    }
+
+    .mobile_gnb a {
+        padding: 22px 0;
+    }
+
+    .mobile_menu_inner {
+        padding-bottom: 24px;
+    }
+
+    .mobile_menu_footer {
+        flex-direction: column;
+
+        gap: 8px;
     }
 }
 
@@ -176,17 +649,30 @@
         --header-gap: 12px;
     }
 
-    #header .gnb a {
-        font-size: 14px;
-    }
-
-    .header_logo_layer .logo img {
+    .header_logo_layer .logo img,
+    .mobile_menu_logo img {
         width: 48px;
     }
 
     #header .gnb a.active,
     #header .gnb a[aria-current="page"] {
         text-underline-offset: 4px;
+    }
+
+    .mobile_gnb .mobile_menu_name {
+        font-size: clamp(36px, 10vw, 48px);
+    }
+
+    .mobile_gnb {
+        padding: 24px 0 48px;
+    }
+
+    .mobile_gnb a {
+        padding: 20px 0;
+    }
+
+    .mobile_menu_footer p {
+        letter-spacing: 0.5px;
     }
 }
 
@@ -200,7 +686,52 @@
         --header-gap: 8px;
     }
 
-    .header_logo_layer .logo img {
+    .header_logo_layer .logo img,
+    .mobile_menu_logo img {
         width: 40px;
+    }
+
+    .mobile_gnb .mobile_menu_name {
+        font-size: 34px;
+    }
+
+    .mobile_gnb a {
+        padding: 18px 0;
+    }
+}
+
+/* ========================================
+   HEADER - 낮은 화면 높이 대응
+======================================== */
+
+@media (max-width: 1024px) and (max-height: 600px) {
+    .mobile_gnb {
+        padding: 16px 0 32px;
+    }
+
+    .mobile_gnb a {
+        padding: 12px 0;
+    }
+
+    .mobile_gnb .mobile_menu_name {
+        font-size: clamp(32px, 6vw, 52px);
+    }
+}
+
+/* ========================================
+   HEADER - 움직임 감소 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    #mobile_menu[open],
+    #mobile_menu[open] .mobile_gnb a {
+        animation: none;
+    }
+
+    .menu_toggle .menu_line,
+    .mobile_menu_close,
+    .mobile_gnb a,
+    .mobile_gnb .mobile_menu_num {
+        transition: none;
     }
 }
