@@ -1,10 +1,10 @@
+@import url("./detailNav.css");
+
 /* ========================================
    BIGHIT MUSIC - 기본 레이아웃
 ======================================== */
 
 .bighit_page {
-    --detail-side: clamp(100px, 10vw, 144px);
-
     background-color: #f5f5f5;
 }
 
@@ -18,11 +18,7 @@
 .bighit_page .bighit_inner {
     position: relative;
 
-    width: calc(100% - var(--detail-side) - var(--detail-side));
-    max-width: 1440px;
     min-width: 0;
-
-    margin: 0 auto;
 
     display: grid;
 
@@ -343,61 +339,6 @@
 }
 
 /* ========================================
-   BIGHIT MUSIC - 오른쪽 고정 메뉴
-======================================== */
-
-.detail_nav {
-    position: fixed;
-
-    top: 50%;
-    right: max(calc(var(--detail-side) / 2), calc((100% - 1440px) / 4));
-
-    transform: translate(50%, -50%);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    width: clamp(80px, 5.2vw, 100px);
-
-    z-index: 900;
-
-    pointer-events: none;
-}
-
-/* BACK 버튼 */
-
-.detail_back {
-    display: block;
-
-    width: 100%;
-    padding-bottom: 16px;
-
-    border-bottom: 1px solid var(--mainBg);
-
-    color: var(--mainBg);
-
-    font-size: 16px;
-    font-weight: 400;
-
-    text-align: center;
-    text-decoration: none;
-    white-space: nowrap;
-
-    pointer-events: auto;
-}
-
-.detail_back:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.detail_back:focus-visible {
-    outline: 2px solid var(--mainBg);
-    outline-offset: 4px;
-}
-
-/* ========================================
    BIGHIT MUSIC - 푸터
 ======================================== */
 
@@ -410,10 +351,6 @@
 }
 
 .bighit_page #footer .footer_inner {
-    width: calc(100% - var(--detail-side) - var(--detail-side));
-    max-width: 1440px;
-    margin: 0 auto;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -583,22 +520,6 @@
 }
 
 /* ========================================
-   BIGHIT MUSIC - 오른쪽 메뉴
-   1100px 이하
-======================================== */
-
-@media (max-width: 1100px) {
-    .detail_nav {
-        width: 76px;
-    }
-
-    .detail_back {
-        font-size: 14px;
-        padding-bottom: 12px;
-    }
-}
-
-/* ========================================
    BIGHIT MUSIC - 좁은 태블릿
    1024px 이하
 
@@ -675,26 +596,6 @@
 ======================================== */
 
 @media (max-width: 768px) {
-    /* 오른쪽 메뉴 공간 확보 */
-
-    .bighit_page .bighit_inner,
-    .bighit_page #footer .footer_inner {
-        width: calc(100% - 124px);
-
-        margin-left: 24px;
-        margin-right: 100px;
-    }
-
-    /* 오른쪽 고정 메뉴 */
-
-    .detail_nav {
-        right: 50px;
-    }
-
-    .detail_back {
-        padding-bottom: 10px;
-    }
-
     /* 메인 레이아웃 */
 
     .bighit {

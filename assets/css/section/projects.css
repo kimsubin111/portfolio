@@ -150,17 +150,15 @@
 }
 
 /* ========================================
-   PROJECTS - 기본 프로젝트 목록 (ALL)
-   데스크톱 3열 구성
+   PROJECTS - 기본 프로젝트 목록
 ======================================== */
 
 .projects_list {
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     column-gap: 40px;
-    row-gap: 88px;
+    row-gap: 64px;
 
     margin-top: 64px;
 }
@@ -175,7 +173,6 @@
 
 .project_item a {
     display: block;
-
     color: inherit;
     text-decoration: none;
 }
@@ -186,37 +183,23 @@
 }
 
 /* ========================================
-   PROJECTS - 썸네일
-
-   Layer 01 - 회색 배경
-   Layer 02 - 하프톤 그래픽
-   Layer 03 - 실버 메탈 오브제
+   PROJECTS - 원본 썸네일
 ======================================== */
 
 .project_thumb {
-    /* 썸네일 공통 설정값 */
-
-    --metal-size: 72%;
-    --halftone-opacity: 0.65;
-    --metal-hover-scale: 1.15;
+    --thumb-hover-scale: 1.04;
 
     position: relative;
     width: 100%;
 
     aspect-ratio: 16 / 10;
 
-    background-color: #e5e5e5;
+    background-color: #f5f5f5;
 
     overflow: hidden;
-    isolation: isolate;
 }
 
-/* 하프톤 배경 그래픽 */
-
-.project_thumb .thumb_halftone {
-    position: absolute;
-    inset: 0;
-
+.project_thumb .thumb_image {
     display: block;
 
     width: 100%;
@@ -225,36 +208,11 @@
     object-fit: cover;
     object-position: center;
 
-    opacity: var(--halftone-opacity);
-
-    z-index: 0;
-    pointer-events: none;
-}
-
-/* 실버 메탈 오브제 */
-
-.project_thumb .thumb_metal {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-
-    width: var(--metal-size);
-    height: var(--metal-size);
-
-    margin: auto;
-
-    object-fit: contain;
-    object-position: center;
-
-    filter: grayscale(100%) contrast(1.25) brightness(0.95);
-
     transform: scale(1);
     transform-origin: center;
 
-    transition: transform 0.5s ease;
+    transition: transform 0.6s ease;
 
-    z-index: 1;
     pointer-events: none;
 }
 
@@ -266,6 +224,8 @@
     margin-top: 16px;
 }
 
+/* 프로젝트명 */
+
 .project_info h3 {
     margin: 0;
 
@@ -273,8 +233,12 @@
     font-weight: 500;
     line-height: 1.4;
 
+    overflow-wrap: anywhere;
+
     transition: color 0.3s;
 }
+
+/* 작업 유형 */
 
 .project_info p {
     margin: 4px 0 0;
@@ -289,23 +253,25 @@
 }
 
 /* ========================================
-   PROJECTS - ALL 호버 인터랙션
-
-   하프톤 배경 고정
-   메탈 오브제만 확대
-   프로젝트명 및 작업 유형 블루 변경
+   PROJECTS - 호버 인터랙션
 ======================================== */
 
-.project_item a:hover .thumb_metal,
-.project_item a:focus-visible .thumb_metal {
-    transform: scale(var(--metal-hover-scale));
-}
+/* 프로젝트명 및 작업 유형 색상 변경 */
 
 .project_item a:hover .project_info h3,
 .project_item a:focus-visible .project_info h3,
 .project_item a:hover .project_info p,
 .project_item a:focus-visible .project_info p {
     color: var(--mainBg);
+}
+
+/* 이미지 확대 */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .projects_list:not(.is-stack) .project_item a:hover .thumb_image,
+    .projects_list:not(.is-stack) .project_item a:focus-visible .thumb_image {
+        transform: scale(var(--thumb-hover-scale));
+    }
 }
 
 /* ========================================
@@ -372,19 +338,14 @@
         border-radius: 12px;
         overflow: hidden;
 
-        border: 1px solid #cccccc;
-        box-sizing: border-box;
-
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 
         backface-visibility: hidden;
     }
 
-    /* 스택 카드의 메탈 확대 효과 제거 */
+    /* 스택 카드 이미지 확대 제거 */
 
-    .projects_list.is-stack .thumb_metal,
-    .projects_list.is-stack .project_item a:hover .thumb_metal,
-    .projects_list.is-stack .project_item a:focus-visible .thumb_metal {
+    .projects_list.is-stack .thumb_image {
         transform: none;
     }
 
@@ -395,19 +356,14 @@
             rotateY(var(--card-angle));
     }
 
-    /* ====================================
-       STEP 03 - 개별 카드 호버
-
-       마우스와 키보드 포커스 분리
-       두 카드 동시 상승 방지
-    ==================================== */
+    /* STEP 03 - 개별 카드 호버 */
 
     .projects_list.is-stack.is-expanded.is-pointer-mode .project_item:hover a,
     .projects_list.is-stack.is-expanded:not(.is-pointer-mode) .project_item:has(a:focus-visible) a {
         transform: translateY(var(--card-lift));
     }
 
-    /* 키보드 사용 시에만 포커스 카드 우선 표시 */
+    /* 키보드 포커스 카드 우선 표시 */
 
     .projects_list.is-stack:not(.is-pointer-mode) .project_item:has(a:focus-visible) {
         z-index: 20;
@@ -432,9 +388,10 @@
         background-color: #f5f5f5;
 
         text-align: center;
-        opacity: 0;
 
+        opacity: 0;
         transform: translate(-50%, -70%);
+
         pointer-events: none;
 
         transition:
@@ -451,11 +408,13 @@
         font-weight: 500;
     }
 
+    /* 스택 카드에서는 작업 유형 숨김 */
+
     .projects_list.is-stack .project_info p {
         display: none;
     }
 
-    /* 현재 활성화된 카드의 제목만 표시 */
+    /* 현재 활성화된 카드 제목 표시 */
 
     .projects_list.is-stack.is-expanded.is-pointer-mode .project_item:hover .project_info,
     .projects_list.is-stack.is-expanded:not(.is-pointer-mode)
@@ -508,7 +467,7 @@
 
 /* ========================================
    PROJECTS - 태블릿 반응형
-   1024px 이하 / 2열 구성
+   1024px 이하 / 2열
 ======================================== */
 
 @media (max-width: 1024px) {
@@ -548,12 +507,10 @@
 
 /* ========================================
    PROJECTS - 모바일 반응형
-   768px 이하 / 1열 구성
+   768px 이하 / 1열
 ======================================== */
 
 @media (max-width: 768px) {
-    /* 기본 레이아웃 */
-
     .projects {
         padding: 130px 0 80px;
     }
@@ -594,8 +551,6 @@
         max-width: 100%;
     }
 
-    /* 모바일 최소 폰트 14px 적용 */
-
     .filter_list button {
         font-size: 14px;
         line-height: 1.4;
@@ -614,6 +569,8 @@
         row-gap: 48px;
         margin-top: 40px;
     }
+
+    /* 프로젝트 정보 */
 
     .project_info {
         margin-top: 12px;
@@ -723,7 +680,7 @@
    PROJECTS - 필터 전환 모션
 ======================================== */
 
-/* STEP 01 - 제목과 필터 사라짐 : 0.25초 */
+/* STEP 01 - 제목과 필터 사라짐 */
 
 .projects.is-filter-out .projects_title h1,
 .projects.is-filter-out .project_count,
@@ -744,7 +701,7 @@
     }
 }
 
-/* STEP 02 - 구분선 축소 : 0.5초 */
+/* STEP 02 - 구분선 축소 */
 
 .projects.is-filter-out .projects_title::after,
 .projects.is-filter-out .projects_filter::after {
@@ -761,7 +718,7 @@
     }
 }
 
-/* STEP 03 - 카드가 아래로 사라짐 : 0.9초 */
+/* STEP 03 - 카드 사라짐 */
 
 .projects.is-filter-out .projects_list {
     animation: cardsOut 0.9s cubic-bezier(0.4, 0, 0.6, 1) both;
@@ -785,7 +742,7 @@
    PROJECTS - 등장 모션
 ======================================== */
 
-/* 제목 및 필터 등장 : 0.7초 */
+/* 제목 및 필터 등장 */
 
 .projects.is-filter-in .projects_title h1,
 .projects.is-filter-in .project_count,
@@ -806,7 +763,7 @@
     }
 }
 
-/* 구분선 확장 : 0.9초 */
+/* 구분선 확장 */
 
 .projects.is-filter-in .projects_title::after,
 .projects.is-filter-in .projects_filter::after {
@@ -823,7 +780,7 @@
     }
 }
 
-/* 카드가 아래에서 위로 등장 : 0.9초 */
+/* 카드 등장 */
 
 .projects.is-filter-in .projects_list {
     animation: cardsIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -850,7 +807,7 @@
 .projects_list.is-switching .project_item,
 .projects_list.is-switching .project_item a,
 .projects_list.is-switching .project_info,
-.projects_list.is-switching .thumb_metal {
+.projects_list.is-switching .thumb_image {
     transition: none !important;
 }
 
@@ -859,16 +816,11 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .project_thumb .thumb_metal,
+    .project_thumb .thumb_image,
     .project_info h3,
     .project_info p,
     .filter_list button {
         transition: none;
-    }
-
-    .project_item a:hover .thumb_metal,
-    .project_item a:focus-visible .thumb_metal {
-        transform: none;
     }
 
     .projects_title h1,

@@ -21,8 +21,45 @@
         <link rel="stylesheet" href="assets/css/section/home.css" />
 
         <title>PORTFOLIO</title>
+
+        <script>
+            try {
+                if (
+                    !sessionStorage.getItem("observer_intro") &&
+                    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ) {
+                    document.documentElement.classList.add("home-loading");
+                }
+            } catch (error) {
+                // 저장소를 사용할 수 없으면 인트로 생략
+            }
+        </script>
     </head>
     <body class="home_page">
+        <!-- HOME LOADING -->
+        <div class="home_loader" id="home_loader" aria-hidden="true">
+            <div class="loader_scan"></div>
+
+            <div class="loader_top">
+                <p>VISUAL PERCEPTION</p>
+                <p>INITIALIZING...</p>
+            </div>
+
+            <div class="loader_center">
+                <img src="assets/img/mainLogo.webp" class="loader_logo" alt="" />
+
+                <div class="loader_progress">
+                    <span class="loader_bar"></span>
+                </div>
+
+                <span class="loader_percent">000%</span>
+            </div>
+
+            <div class="loader_bottom">
+                <p>OBSERVATION — INTERPRETATION</p>
+            </div>
+        </div>
+
         <!-- 로고 전용 레이어 -->
         <div class="header_logo_layer">
             <div class="container">

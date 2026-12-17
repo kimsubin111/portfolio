@@ -735,3 +735,253 @@ html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
         transition: none;
     }
 }
+/* ========================================
+   HOME - 블루 그래픽 및 바코드 고정
+======================================== */
+
+.home_page .hero_visual .glitch,
+.home_page .hero_visual .blue_star,
+.home_page .hero_inner .barcode {
+    animation: none;
+    transition: none;
+
+    transform: none;
+    translate: none;
+
+    opacity: 1;
+}
+/* ========================================
+   HOME - LOADING INTRO
+======================================== */
+
+.home_loader {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    background-color: #191919;
+    color: #f5f5f5;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    z-index: 99999;
+
+    opacity: 1;
+    transition: opacity 0.35s ease;
+}
+
+/* 로딩 화면 활성화 */
+
+html.home-loading .home_loader {
+    display: flex;
+}
+
+/* 기존 메인 애니메이션 일시 정지 */
+
+html.home-loading .home_page .hero,
+html.home-loading .home_page .hero *,
+html.home-loading .home_page #footer,
+html.home-loading .home_page #footer * {
+    animation-play-state: paused !important;
+}
+
+/* 로딩 종료 */
+
+.home_loader.is-finished {
+    opacity: 0;
+}
+
+/* ========================================
+   LOADER - 하프톤 배경
+======================================== */
+
+.home_loader::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: radial-gradient(#999 0.8px, transparent 0.8px);
+
+    background-size: 6px 6px;
+
+    mask-image: linear-gradient(135deg, #000 0%, transparent 30%, transparent 70%, #000 100%);
+
+    opacity: 0.3;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ========================================
+   LOADER - 중앙 로고
+======================================== */
+
+.loader_center {
+    position: relative;
+
+    width: min(100%, 560px);
+}
+
+.loader_logo {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   LOADER - 진행 바
+======================================== */
+
+.loader_progress {
+    position: relative;
+
+    width: 100%;
+    height: 1px;
+
+    margin-top: 32px;
+
+    background-color: #555;
+}
+
+.loader_bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 0%;
+    height: 2px;
+
+    background-color: var(--mainBg);
+}
+
+.loader_percent {
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+
+    color: var(--mainBg);
+    text-align: right;
+}
+
+/* ========================================
+   LOADER - 스캔 라인
+======================================== */
+
+.loader_scan {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background-color: var(--mainBg);
+    box-shadow: 0 0 12px var(--mainBg);
+
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.home-loading .loader_scan {
+    animation: loaderScan 1.2s linear forwards;
+}
+
+@keyframes loaderScan {
+    from {
+        top: 0;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
+/* ========================================
+   LOADER - 상하단 타이포그래피
+======================================== */
+
+.loader_top,
+.loader_bottom {
+    position: absolute;
+
+    left: max(24px, calc((100% - 1440px) / 2));
+
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 2px;
+}
+
+.loader_top {
+    top: 32px;
+}
+
+.loader_bottom {
+    bottom: 32px;
+}
+
+.loader_top p,
+.loader_bottom p {
+    margin: 0;
+}
+
+/* ========================================
+   LOADER - 모바일
+======================================== */
+
+@media (max-width: 768px) {
+    .loader_center {
+        width: 85%;
+    }
+
+    .loader_progress {
+        margin-top: 24px;
+    }
+
+    .loader_top,
+    .loader_bottom {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .loader_percent {
+        font-size: 12px;
+    }
+}
+
+/* 움직임 감소 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+    html.home-loading .home_loader {
+        display: none;
+    }
+
+    html.home-loading .home_page .hero,
+    html.home-loading .home_page .hero *,
+    html.home-loading .home_page #footer,
+    html.home-loading .home_page #footer * {
+        animation-play-state: running !important;
+    }
+}
+/* 로딩 화면 - 스캔 라인 제거 */
+
+.loader_scan {
+    display: none;
+    animation: none;
+}

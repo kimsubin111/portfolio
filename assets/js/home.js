@@ -201,3 +201,57 @@
 
     updateVisibility();
 })();
+/* ========================================
+   HOME - LOADING INTRO
+======================================== */
+
+(() => {
+    const root = document.documentElement;
+    const loader = document.querySelector("#home_loader");
+
+    if (!loader || !root.classList.contains("home-loading")) {
+        return;
+    }
+
+    const bar = loader.querySelector(".loader_bar");
+    const percent = loader.querySelector(".loader_percent");
+
+    const DURATION = 1200;
+    const FADE_DURATION = 350;
+
+    const start = performance.now();
+
+    function finishLoading() {
+        loader.classList.add("is-finished");
+
+        setTimeout(() => {
+            root.classList.remove("home-loading");
+
+            try {
+                sessionStorage.setItem("observer_intro", "true");
+            } catch (error) {
+                // 저장소 접근 실패 시 무시
+            }
+
+            loader.remove();
+        }, FADE_DURATION);
+    }
+
+    function updateLoading(now) {
+        const progress = Math.min((now - start) / DURATION, 1);
+
+        const value = Math.floor(progress * 100);
+
+        bar.style.width = `${value}%`;
+
+        percent.textContent = `${String(value).padStart(3, "0")}%`;
+
+        if (progress < 1) {
+            requestAnimationFrame(updateLoading);
+        } else {
+            finishLoading();
+        }
+    }
+
+    requestAnimationFrame(updateLoading);
+})();
