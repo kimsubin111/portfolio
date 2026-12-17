@@ -15,13 +15,13 @@
 }
 
 /* ========================================
-   ABOUT - 상단 인트로
+   ABOUT - 인트로 / 아웃트로 공통 설정
 ======================================== */
 
-.about_intro {
+.about_intro,
+.about_outro {
     position: relative;
     width: 100%;
-    height: 610px;
 
     background-color: #191919;
     color: #f5f5f5;
@@ -33,7 +33,8 @@
     overflow: hidden;
 }
 
-.intro_visual {
+.intro_visual,
+.outro_visual {
     position: relative;
     width: 100%;
     height: 100%;
@@ -62,28 +63,38 @@
     pointer-events: none;
 }
 
-/* 상단 실버 로고 */
+/* 문구 공통 설정 - 로고 뒤쪽 배치 */
 
-.about_intro .silver_logo {
-    width: clamp(240px, 23.5vw, 450px);
-}
-
-/* 상단 문구 - 로고 뒤쪽 배치 */
-
-.intro_visual h1 {
+.intro_visual h1,
+.outro_visual h2 {
     position: relative;
     z-index: 1;
 
     margin: 0;
     padding: 0 24px;
 
-    font-size: clamp(32px, 4.5vw, 86px);
     font-weight: 700;
-    line-height: 1.3;
     letter-spacing: -0.04em;
 
     color: #f5f5f5;
     text-align: center;
+}
+
+/* ========================================
+   ABOUT - 상단 인트로
+======================================== */
+
+.about_intro {
+    height: 610px;
+}
+
+.about_intro .silver_logo {
+    width: clamp(240px, 23.5vw, 450px);
+}
+
+.intro_visual h1 {
+    font-size: clamp(32px, 4.5vw, 86px);
+    line-height: 1.3;
 }
 
 /* ========================================
@@ -245,52 +256,16 @@
 ======================================== */
 
 .about_outro {
-    position: relative;
-    width: 100%;
     height: 500px;
-
-    background-color: #191919;
-    color: #f5f5f5;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    overflow: hidden;
 }
-
-.outro_visual {
-    position: relative;
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* 하단 무한루프 실버 메탈 */
 
 .about_outro .silver_logo {
     width: clamp(260px, 28vw, 540px);
 }
 
-/* 하단 문구 - 메탈 뒤쪽 배치 */
-
 .outro_visual h2 {
-    position: relative;
-    z-index: 1;
-
-    margin: 0;
-    padding: 0 24px;
-
     font-size: clamp(30px, 4.7vw, 90px);
-    font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.04em;
-
-    color: #f5f5f5;
-    text-align: center;
 }
 
 /* ========================================
@@ -325,6 +300,38 @@
     font-weight: 400;
     letter-spacing: 3px;
     line-height: 1.5;
+}
+
+/* ========================================
+   ABOUT - 페이지 최초 등장 모션
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    .intro_visual,
+    .about_desc,
+    .about_info {
+        animation: aboutPageIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .about_desc {
+        animation-delay: 0.15s;
+    }
+
+    .about_info {
+        animation-delay: 0.25s;
+    }
+}
+
+@keyframes aboutPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ========================================
@@ -389,10 +396,6 @@
         font-size: 16px;
     }
 
-    .info_note {
-        font-size: 14px;
-    }
-
     /* 하단 아웃트로 */
 
     .about_outro {
@@ -411,7 +414,6 @@
     }
 
     .about_page #footer p {
-        font-size: 14px;
         letter-spacing: 2px;
     }
 }
@@ -470,15 +472,10 @@
         font-size: 26px;
     }
 
-    .info_title p {
-        font-size: 16px;
-    }
-
     /* 오른쪽 세부 정보 */
 
     .info_detail {
         padding: 24px 0 0;
-        gap: 20px;
     }
 
     .info_item {
@@ -489,20 +486,13 @@
         column-gap: 12px;
     }
 
-    .info_item dt {
-        font-size: 14px;
-        line-height: 1.6;
-    }
-
+    .info_item dt,
     .info_item dd {
-        font-size: 16px;
         line-height: 1.6;
     }
 
     .info_note {
         margin-top: 6px;
-
-        font-size: 14px;
         line-height: 1.6;
     }
 
@@ -531,7 +521,6 @@
     }
 
     .about_page #footer p {
-        font-size: 14px;
         letter-spacing: 1px;
     }
 }
@@ -548,8 +537,6 @@
         grid-template-columns:
             90px
             minmax(0, 1fr);
-
-        column-gap: 12px;
     }
 
     .info_title h2 {
@@ -559,7 +546,6 @@
     /* 푸터 */
 
     .about_page #footer p {
-        font-size: 14px;
         letter-spacing: 0.5px;
     }
 }

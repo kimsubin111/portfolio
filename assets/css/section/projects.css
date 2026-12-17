@@ -70,7 +70,7 @@
     gap: 32px;
     padding-bottom: 24px;
 
-    border-bottom: 1px solid #999;
+    border-bottom: 1px solid transparent;
 }
 
 .projects_title h1 {
@@ -97,7 +97,7 @@
     gap: 120px;
     padding: 24px 0;
 
-    border-bottom: 1px solid #999;
+    border-bottom: 1px solid transparent;
 }
 
 .projects_filter h2 {
@@ -183,11 +183,17 @@
 }
 
 /* ========================================
-   PROJECTS - 원본 썸네일
+   PROJECTS - 오버레이 썸네일
 ======================================== */
 
 .project_thumb {
     --thumb-hover-scale: 1.04;
+    --thumb-overlay-color: #ffffff;
+    --thumb-overlay-opacity: 0.35;
+
+    /* 기본값: DESIGN / VIDEO / WEB은 원본 색상 유지 */
+    --thumb-overlay-current: 0;
+    --thumb-color-speed: 0s;
 
     position: relative;
     width: 100%;
@@ -197,6 +203,18 @@
     background-color: #f5f5f5;
 
     overflow: hidden;
+}
+
+/* 데스크톱 ALL 필터에서만 오버레이 적용
+   모바일 / 태블릿 및 터치 환경에서는 원본 색상 유지 */
+
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+    .projects:has(.filter_list button[data-filter="all"].active)
+        .projects_list:not(.is-stack)
+        .project_thumb {
+        --thumb-overlay-current: var(--thumb-overlay-opacity);
+        --thumb-color-speed: 0.45s;
+    }
 }
 
 .project_thumb .thumb_image {
@@ -211,9 +229,27 @@
     transform: scale(1);
     transform-origin: center;
 
+    filter: none;
+
     transition: transform 0.6s ease;
 
     pointer-events: none;
+}
+
+/* 썸네일 위에 반투명 색상 레이어 */
+
+.project_thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background-color: var(--thumb-overlay-color);
+    opacity: var(--thumb-overlay-current);
+
+    pointer-events: none;
+
+    transition: opacity var(--thumb-color-speed) ease;
 }
 
 /* ========================================
@@ -265,6 +301,19 @@
     color: var(--mainBg);
 }
 
+/* ALL의 호버 및 포커스에서 색상 레이어 제거 */
+
+.project_item a:focus-visible .project_thumb::after,
+.project_item a:active .project_thumb::after {
+    opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project_item a:hover .project_thumb::after {
+        opacity: 0;
+    }
+}
+
 /* 이미지 확대 */
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -305,7 +354,7 @@
         top: 50%;
         left: 50%;
 
-        width: min(48%, 440px);
+        width: min(440px, 44vw, 100%);
         margin: 0;
 
         z-index: var(--card-z, 1);
@@ -319,13 +368,8 @@
         transition: transform var(--motion-speed) cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .projects_list.is-stack .project_item[hidden] {
-        display: none;
-    }
-
     .projects_list.is-stack .project_item a {
         position: relative;
-        display: block;
 
         transform: translateY(0);
 
@@ -336,7 +380,6 @@
 
     .projects_list.is-stack .project_thumb {
         border-radius: 12px;
-        overflow: hidden;
 
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 
@@ -400,12 +443,8 @@
     }
 
     .projects_list.is-stack .project_info h3 {
-        margin: 0;
-
         color: var(--mainBg);
-
         font-size: 14px;
-        font-weight: 500;
     }
 
     /* 스택 카드에서는 작업 유형 숨김 */
@@ -489,11 +528,6 @@
 
     .projects_list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        column-gap: 40px;
-        row-gap: 64px;
-
-        margin-top: 64px;
     }
 
     .project_info h3 {
@@ -587,7 +621,6 @@
     .project_bottom {
         width: 40%;
         right: -10%;
-        bottom: -5vw;
     }
 
     /* 푸터 */
@@ -605,7 +638,6 @@
     }
 
     .projects_page #footer p {
-        font-size: 14px;
         letter-spacing: 0.5px;
 
         overflow-wrap: anywhere;
@@ -619,7 +651,6 @@
 .projects_title,
 .projects_filter {
     position: relative;
-    border-bottom-color: transparent;
 }
 
 .projects_title::after,
@@ -674,6 +705,28 @@
 .projects_list {
     position: relative;
     z-index: 2;
+}
+
+/* ========================================
+   PROJECTS - 페이지 최초 등장 모션
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    .projects_page .projects > .container {
+        animation: projectsPageIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+}
+
+@keyframes projectsPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ========================================
@@ -739,7 +792,7 @@
 }
 
 /* ========================================
-   PROJECTS - 등장 모션
+   PROJECTS - 필터 전환 후 등장 모션
 ======================================== */
 
 /* 제목 및 필터 등장 */
@@ -807,7 +860,8 @@
 .projects_list.is-switching .project_item,
 .projects_list.is-switching .project_item a,
 .projects_list.is-switching .project_info,
-.projects_list.is-switching .thumb_image {
+.projects_list.is-switching .thumb_image,
+.projects_list.is-switching .project_thumb::after {
     transition: none !important;
 }
 
@@ -817,6 +871,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .project_thumb .thumb_image,
+    .project_thumb::after,
     .project_info h3,
     .project_info p,
     .filter_list button {

@@ -478,7 +478,23 @@ html:has(body.home_page) {
 }
 
 /* ========================================
-   HOME - 최초 등장 / 플로팅 / 글리치
+   HOME - 블루 그래픽 및 바코드 고정
+======================================== */
+
+.home_page .hero_visual .glitch,
+.home_page .hero_visual .blue_star,
+.home_page .hero_inner .barcode {
+    animation: none;
+    transition: none;
+
+    transform: none;
+    translate: none;
+
+    opacity: 1;
+}
+
+/* ========================================
+   HOME - 최초 등장 / 플로팅
    움직임 감소 설정을 사용하지 않을 때만
 ======================================== */
 
@@ -510,27 +526,8 @@ html:has(body.home_page) {
         animation: homeFadeIn 0.65s var(--home-ease) 0.42s both;
     }
 
-    .home_page .hero_visual .blue_star {
-        transform-origin: center;
-        animation:
-            homeFadeIn 0.65s var(--home-ease) 0.48s both,
-            homeStarPulse 4.8s ease-in-out 1.13s infinite;
-    }
-
-    .home_page .hero_visual .glitch {
-        animation:
-            homeFadeIn 0.65s var(--home-ease) 0.36s both,
-            homeDigitalShift 8s linear 1.01s infinite;
-    }
-
     .home_page .hero_inner .perception {
         animation: homeTextIn 0.7s var(--home-ease) 0.48s both;
-    }
-
-    .home_page .hero_inner .barcode {
-        animation:
-            homeFadeIn 0.65s var(--home-ease) 0.56s both,
-            homeDigitalShift 10s linear 1.21s infinite;
     }
 
     .home_page .hero_inner .exploration {
@@ -592,35 +589,6 @@ html:has(body.home_page) {
     }
 }
 
-@keyframes homeStarPulse {
-    0%,
-    100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.08);
-    }
-}
-
-/* 번쩍이는 밝기 변화 없이 짧은 위치 변화만 사용 */
-@keyframes homeDigitalShift {
-    0%,
-    83%,
-    87%,
-    100% {
-        transform: translateX(0);
-    }
-    84% {
-        transform: translateX(3px);
-    }
-    85% {
-        transform: translateX(-2px);
-    }
-    86% {
-        transform: translateX(1px);
-    }
-}
-
 /* ========================================
    HOME - 데스크톱 마우스 패럴랙스
    translate와 transform을 분리하여 기존 배치 보존
@@ -639,8 +607,7 @@ html:has(body.home_page) {
         translate: calc(var(--home-x) * 0.45) calc(var(--home-y) * 0.45);
     }
 
-    .home_page .hero_visual .silver_star,
-    .home_page .hero_visual .blue_star {
+    .home_page .hero_visual .silver_star {
         translate: calc(var(--home-x) * 1.15) calc(var(--home-y) * 1.15);
     }
 }
