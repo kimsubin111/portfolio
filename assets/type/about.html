@@ -272,14 +272,22 @@
         <script src="../js/common.js"></script>
         <script src="../js/mEffect.js"></script>
 
-        <!-- ABOUT - 움직임 감소 설정 대응 -->
+        <!-- ABOUT - 스크롤 등장 모션 및 영상 제어 -->
         <script>
             (() => {
                 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
                 const videos = document.querySelectorAll(".about_page video.silver_logo");
 
-                function updateMotion() {
+                const aboutInfo = document.querySelector(".about_info");
+
+                const infoRows = document.querySelectorAll(".about_info .info_row");
+
+                let observer;
+
+                /* 실버 로고 영상 재생 제어 */
+
+                function updateVideo() {
                     videos.forEach((video) => {
                         if (reduced.matches) {
                             video.autoplay = false;
@@ -291,9 +299,94 @@
                     });
                 }
 
-                updateMotion();
+                /* 스크롤에 따른 정보 영역 등장 */
 
-                reduced.addEventListener("change", updateMotion);
+                function initScrollMotion() {
+                    if (!aboutInfo || !infoRows.length) return;
+
+                    if (observer) {
+                        observer.disconnect();
+                    }
+
+                    /* 움직임 감소 설정 및 미지원 브라우저 대응 */
+
+                    if (reduced.matches || !("IntersectionObserver" in window)) {
+                        aboutInfo.classList.remove("reveal_ready");
+
+                        infoRows.forEach((row) => {
+                            row.classList.add("is_visible");
+                        });
+
+                        return;
+                    }
+
+                    /* 화면 높이의 80% 지점에서 등장 */
+
+                    const triggerPoint = window.innerHeight * 0.8;
+
+                    const bottomMargin = Math.round(window.innerHeight * 0.2);
+
+                    observer = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach((entry) => {
+                                if (!entry.isIntersecting) return;
+
+                                entry.target.classList.add("is_visible");
+
+                                /* 한 번 등장하면 관찰 종료 */
+
+                                observer.unobserve(entry.target);
+                            });
+                        },
+                        {
+                            root: null,
+                            rootMargin: `0px 0px -${bottomMargin}px 0px`,
+                            threshold: 0,
+                        },
+                    );
+
+                    infoRows.forEach((row) => {
+                        if (row.classList.contains("is_visible")) return;
+
+                        /* 새로고침 및 이전 페이지 복귀 대응 */
+
+                        if (row.getBoundingClientRect().top <= triggerPoint) {
+                            row.classList.add("is_visible");
+                        } else {
+                            observer.observe(row);
+                        }
+                    });
+
+                    aboutInfo.classList.add("reveal_ready");
+                }
+
+                /* 초기 실행 */
+
+                updateVideo();
+                initScrollMotion();
+
+                /* 화면 크기 변경 대응 */
+
+                let resizeTimer;
+
+                window.addEventListener("resize", () => {
+                    clearTimeout(resizeTimer);
+
+                    resizeTimer = setTimeout(() => {
+                        initScrollMotion();
+                    }, 150);
+                });
+
+                /* 뒤로가기 및 페이지 복귀 대응 */
+
+                window.addEventListener("pageshow", initScrollMotion);
+
+                /* 움직임 감소 설정 변경 대응 */
+
+                reduced.addEventListener("change", () => {
+                    updateVideo();
+                    initScrollMotion();
+                });
             })();
         </script>
     </body>

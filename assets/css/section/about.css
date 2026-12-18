@@ -303,13 +303,14 @@
 }
 
 /* ========================================
-   ABOUT - 페이지 최초 등장 모션
+   ABOUT - 페이지 최초 등장 및 스크롤 모션
 ======================================== */
 
 @media (prefers-reduced-motion: no-preference) {
+    /* 상단 인트로 및 자기소개 */
+
     .intro_visual,
-    .about_desc,
-    .about_info {
+    .about_desc {
         animation: aboutPageIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
 
@@ -317,10 +318,20 @@
         animation-delay: 0.15s;
     }
 
-    .about_info {
-        animation-delay: 0.25s;
+    /* 스크롤 등장 전 */
+
+    .about_info.reveal_ready .info_row:not(.is_visible) {
+        opacity: 0;
+    }
+
+    /* 스크롤 등장 후 */
+
+    .about_info.reveal_ready .info_row.is_visible {
+        animation: aboutPageIn 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
 }
+
+/* 아래에서 위로 등장 */
 
 @keyframes aboutPageIn {
     from {
@@ -565,6 +576,11 @@
 }
 
 @media (max-width: 374px) {
-    .info_item { grid-template-columns: 1fr; row-gap: 3px; }
-    .info_detail { gap: 18px; }
+    .info_item {
+        grid-template-columns: 1fr;
+        row-gap: 3px;
+    }
+    .info_detail {
+        gap: 18px;
+    }
 }
