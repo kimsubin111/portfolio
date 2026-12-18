@@ -3,43 +3,41 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PORTFOLIO</title>
 
-        <!-- favicon -->
         <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
         <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
 
-        <!-- setting -->
         <link rel="stylesheet" href="assets/css/setting/font.css" />
         <link rel="stylesheet" href="assets/css/setting/vars.css" />
         <link rel="stylesheet" href="assets/css/setting/reset.css" />
         <link rel="stylesheet" href="assets/css/setting/common.css" />
-
-        <!-- section -->
         <link rel="stylesheet" href="assets/css/section/header.css" />
         <link rel="stylesheet" href="assets/css/section/home.css" />
-
-        <title>PORTFOLIO</title>
 
         <script>
             try {
                 if (
-                    !sessionStorage.getItem("observer_intro") &&
-                    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+                    !sessionStorage.getItem("observer_intro")
                 ) {
                     document.documentElement.classList.add("home-loading");
+
+                    // home.js가 로드되지 않아도 화면이 가려지지 않도록 처리
+                    setTimeout(
+                        () => document.documentElement.classList.remove("home-loading"),
+                        4500,
+                    );
                 }
-            } catch (error) {
-                // 저장소를 사용할 수 없으면 인트로 생략
-            }
+            } catch {}
         </script>
     </head>
-    <body class="home_page">
-        <!-- HOME LOADING -->
-        <div class="home_loader" id="home_loader" aria-hidden="true">
-            <div class="loader_scan"></div>
 
+    <body class="home_page">
+        <!-- 로딩 화면 -->
+        <div id="home_loader" class="home_loader" aria-hidden="true">
             <div class="loader_top">
                 <p>VISUAL PERCEPTION</p>
                 <p>INITIALIZING...</p>
@@ -47,20 +45,14 @@
 
             <div class="loader_center">
                 <img src="assets/img/portfolioLogo.webp" class="loader_logo" alt="" />
-
-                <div class="loader_progress">
-                    <span class="loader_bar"></span>
-                </div>
-
+                <div class="loader_progress"><span class="loader_bar"></span></div>
                 <span class="loader_percent">000%</span>
             </div>
 
-            <div class="loader_bottom">
-                <p>OBSERVATION — INTERPRETATION</p>
-            </div>
+            <div class="loader_bottom"><p>OBSERVATION — INTERPRETATION</p></div>
         </div>
 
-        <!-- 로고 전용 레이어 -->
+        <!-- 헤더 -->
         <div class="header_logo_layer">
             <div class="container">
                 <a href="index.html" class="logo">
@@ -69,7 +61,6 @@
             </div>
         </div>
 
-        <!-- HEADER -->
         <header id="header">
             <div class="container header_inner">
                 <nav class="gnb">
@@ -78,7 +69,6 @@
                     <a href="assets/type/contact.html">CONTACT</a>
                 </nav>
 
-                <!-- 모바일 햄버거 버튼 -->
                 <button
                     type="button"
                     class="menu_toggle"
@@ -98,11 +88,8 @@
                 <!-- 배경 그래픽 -->
                 <div class="hero_bg" aria-hidden="true">
                     <img src="assets/img/mainGrid.svg" class="main_grid" alt="" />
-
                     <img src="assets/img/blackGraphics1.webp" class="halftone_left" alt="" />
-
                     <img src="assets/img/blackGraphics2.webp" class="halftone_right_top" alt="" />
-
                     <img
                         src="assets/img/blackGraphics3.webp"
                         class="halftone_right_bottom"
@@ -110,51 +97,42 @@
                     />
                 </div>
 
-                <!-- 전체 화면 기준 메인 그래픽 -->
+                <!-- 메인 그래픽 -->
                 <div class="hero_visual">
                     <img src="assets/img/globe2.webp" class="globe2" alt="" />
-
                     <img src="assets/img/glitch.svg" class="glitch" alt="" />
-
                     <img src="assets/img/gray2.svg" class="gray2" alt="" />
-
                     <img src="assets/img/black.svg" class="black" alt="" />
 
-                    <img src="assets/img/mainSilver.webp" class="main_silver" alt="" />
+                    <div class="main_silver" aria-hidden="true">
+                        <img src="assets/img/mainSilver.webp" alt="" fetchpriority="high" />
+                    </div>
 
                     <h1 class="main_logo">
-                        <img src="assets/img/mainLogo.webp" alt="OBSERVER." />
+                        <img src="assets/img/mainLogo.webp" alt="OBSERVER." fetchpriority="high" />
                     </h1>
 
                     <img src="assets/img/gray.svg" class="gray" alt="" />
-
                     <img src="assets/img/silverStar.svg" class="silver_star" alt="" />
-
                     <img src="assets/img/blueStar.svg" class="blue_star" alt="" />
                 </div>
 
-                <!-- 1440px 컨테이너 기준 요소 -->
+                <!-- 주변 정보 -->
                 <div class="container hero_inner">
-                    <!-- 왼쪽 상단 텍스트 -->
                     <div class="perception">
                         <strong>VISUAL PERCEPTION</strong>
                         <p>OBSERVATION — INTERPRETATION</p>
                     </div>
 
-                    <!-- 오른쪽 상단 바코드 -->
                     <img src="assets/img/barcode.svg" class="barcode" alt="" />
 
-                    <!-- 왼쪽 하단 텍스트 -->
                     <div class="exploration">
                         <p>BEYOND THE VISIBLE.</p>
-
                         <img src="assets/img/visualExploration.svg" alt="VISUAL EXPLORATION" />
                     </div>
 
-                    <!-- 오른쪽 하단 지구본 -->
                     <div class="globe_wrap">
-                        <img src="assets/img/globe.svg" class="globe" alt="" />
-
+                        <img src="assets/img/globe3.webp" class="globe" alt="" />
                         <p>[ PERSPECTIVE 01 ]</p>
                     </div>
                 </div>
