@@ -563,3 +563,8 @@
         animation: none;
     }
 }
+
+@media (max-width: 374px) {
+    .info_item { grid-template-columns: 1fr; row-gap: 3px; }
+    .info_detail { gap: 18px; }
+}

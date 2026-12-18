@@ -226,3 +226,20 @@
         transition: none;
     }
 }
+
+@media (min-width: 1025px) and (max-height: 560px) {
+    body:has(.detail_nav_list) { --detail-side: clamp(122px, 10vw, 144px); }
+}
+
+/* 모바일 PROJECTS 하위 메뉴와 데스크톱 원형 메뉴 유지 */
+@media (max-width: 1024px) and (max-height: 560px) {
+    #main > section { padding-top: 84px; }
+    #main .detail_title { margin-bottom: 18px; }
+    #main .detail_title h1 { font-size: 24px; }
+    #main .detail_title p { margin-top: 4px; font-size: 14px; }
+    #main .bighit_inner, #main .lilybyred_inner { row-gap: 18px; }
+}
+@media (min-width: 1025px) {
+    .detail_back { display: grid; place-items: center; min-height: 44px; padding-block: 3px; }
+    .detail_nav_list a { padding: 2px; letter-spacing: -0.02em; }
+}

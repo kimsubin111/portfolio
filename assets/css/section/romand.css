@@ -547,3 +547,12 @@
         transition: none;
     }
 }
+
+/* 점의 시각적 크기를 유지하면서 터치 영역 확대 */
+.tint_pagination.swiper-pagination { gap: 0; margin-top: 4px; }
+.tint_pagination button.swiper-pagination-bullet {
+    width: 44px;
+    height: 44px;
+    border: 15px solid transparent;
+    background-clip: padding-box;
+}

@@ -902,3 +902,28 @@
         animation: none !important;
     }
 }
+
+.filter_list button { min-height: 44px; }
+@media (min-width: 560px) and (max-width: 768px) {
+    .projects_list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+    .projects_filter { flex-direction: row; align-items: center; gap: 28px; }
+}
+@media (max-width: 480px) {
+    .filter_list {
+        display: grid;
+        grid-template-columns: 0.85fr 1.22fr 1.08fr 0.9fr;
+        gap: 6px;
+        width: 100%;
+    }
+    .filter_list button { padding-inline: 3px; }
+    .projects_title { gap: 10px; }
+    .projects_title h1 { font-size: clamp(24px, 7vw, 28px); }
+}
+@media (max-height: 560px) and (max-width: 1024px) {
+    .projects { padding-top: 84px; }
+    .projects_title { padding-bottom: 10px; }
+    .projects_title h1 { font-size: 26px; }
+    .projects_filter { padding-block: 12px; }
+    .projects_filter h2 { font-size: 20px; }
+    .projects_list { margin-top: 24px; }
+}
