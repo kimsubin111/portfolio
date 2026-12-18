@@ -42,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ======================================== */
 
     const isHome = document.body.classList.contains("home_page");
-
     const isContact = document.body.classList.contains("contact_page");
 
     /* HOME, CONTACT 제외 */
@@ -76,9 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ======================================== */
 
     const headerInner = document.querySelector("#header .header_inner");
-
     const desktopGnb = document.querySelector("#header .gnb");
-
     const originalLogo = document.querySelector(".header_logo_layer .logo");
 
     if (!headerInner || !desktopGnb || !originalLogo) {
@@ -103,7 +100,6 @@ document.addEventListener("DOMContentLoaded", () => {
     /* 반응형 및 움직임 감소 설정 */
 
     const mobileMedia = window.matchMedia("(max-width: 1024px)");
-
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     /* 햄버거 X 전환 이후 메뉴 등장 시간 */
@@ -129,7 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileMenu.id = "mobile_menu";
 
     mobileMenu.setAttribute("aria-label", "모바일 메뉴");
-
     mobileMenu.setAttribute("data-lenis-prevent", "");
 
     mobileMenu.innerHTML = `
@@ -143,15 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     aria-label="메뉴 닫기"
                     autofocus
                 >
-                    <span
-                        class="menu_line"
-                        aria-hidden="true"
-                    ></span>
-
-                    <span
-                        class="menu_line"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="menu_line" aria-hidden="true"></span>
+                    <span class="menu_line" aria-hidden="true"></span>
                 </button>
 
             </div>
@@ -162,9 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ></nav>
 
             <div class="mobile_menu_footer">
-                <p>
-                    GRAPHIC &amp; DIGITAL DESIGN PORTFOLIO
-                </p>
+                <p>GRAPHIC &amp; DIGITAL DESIGN PORTFOLIO</p>
                 <p>© 2026 KIM SUBIN.</p>
             </div>
 
@@ -178,7 +164,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ======================================== */
 
     const mobileMenuHeader = mobileMenu.querySelector(".mobile_menu_header");
-
     const mobileLogo = originalLogo.cloneNode(true);
 
     mobileLogo.className = "mobile_menu_logo";
@@ -192,7 +177,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ======================================== */
 
     const mobileGnb = mobileMenu.querySelector(".mobile_gnb");
-
     const desktopLinks = desktopGnb.querySelectorAll("a[href]");
 
     /* HOME 링크 및 현재 페이지 활성화 */
@@ -223,11 +207,78 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* 메뉴 링크 생성 */
+    /* ========================================
+       COMMON - 프로젝트 하위 메뉴
+    ======================================== */
 
-    menuItems.forEach((item, index) => {
+    const projectGroups = [
+        {
+            name: "DESIGN",
+            items: [
+                { name: "rom&nd", file: "romand.html" },
+                { name: "lilybyred", file: "lilybyred.html" },
+            ],
+        },
+        {
+            name: "VIDEO",
+            items: [
+                { name: "TICK TOCK", file: "ticktock.html" },
+                { name: "Cell Fusion C", file: "cellFusionC.html" },
+                { name: "HYBE GLOBAL AUDITION", file: "hybeAudition.html" },
+            ],
+        },
+        {
+            name: "WEB",
+            items: [{ name: "BIGHIT MUSIC", file: "bighitWeb.html" }],
+        },
+    ];
+
+    let projectsToggle = null;
+    let projectsSubmenu = null;
+
+    /* ========================================
+       COMMON - 프로젝트 하위 메뉴 상태
+    ======================================== */
+
+    function setProjectsExpanded(expanded) {
+        if (!projectsToggle || !projectsSubmenu) return;
+
+        if (!expanded && projectsSubmenu.contains(document.activeElement)) {
+            projectsToggle.focus({
+                preventScroll: true,
+            });
+        }
+
+        projectsToggle.setAttribute("aria-expanded", String(expanded));
+
+        projectsToggle.setAttribute(
+            "aria-label",
+            expanded ? "프로젝트 하위 메뉴 접기" : "프로젝트 하위 메뉴 펼치기",
+        );
+
+        projectsSubmenu.classList.toggle("is-expanded", expanded);
+
+        projectsSubmenu.inert = !expanded;
+
+        projectsSubmenu.setAttribute("aria-hidden", String(!expanded));
+    }
+
+    /* ========================================
+       COMMON - 주 메뉴 및 하위 메뉴 생성
+    ======================================== */
+
+    menuItems.forEach((item) => {
+        const menuItem = document.createElement("div");
+
+        menuItem.className = "mobile_menu_item";
+
+        const row = document.createElement("div");
+
+        row.className = "mobile_menu_row";
+
         const link = document.createElement("a");
 
+        link.className = "mobile_menu_link";
         link.href = item.href;
 
         /* 메뉴 이름 */
@@ -237,17 +288,9 @@ document.addEventListener("DOMContentLoaded", () => {
         name.className = "mobile_menu_name";
         name.textContent = item.name;
 
-        /* 메뉴 넘버링 */
+        link.appendChild(name);
 
-        const number = document.createElement("span");
-
-        number.className = "mobile_menu_num";
-
-        number.textContent = String(index + 1).padStart(2, "0");
-
-        number.setAttribute("aria-hidden", "true");
-
-        link.append(name, number);
+        const isProjects = item.name.toUpperCase() === "PROJECTS";
 
         /* 현재 페이지 활성화 */
 
@@ -259,7 +302,111 @@ document.addEventListener("DOMContentLoaded", () => {
             link.setAttribute("aria-current", item.current);
         }
 
-        mobileGnb.appendChild(link);
+        row.appendChild(link);
+        menuItem.appendChild(row);
+
+        /* ========================================
+           PROJECTS 전용 아코디언
+        ======================================== */
+
+        if (isProjects) {
+            /* + / - 버튼 */
+
+            projectsToggle = document.createElement("button");
+
+            projectsToggle.type = "button";
+            projectsToggle.className = "mobile_projects_toggle";
+
+            projectsToggle.setAttribute("aria-controls", "mobile_projects_submenu");
+
+            row.appendChild(projectsToggle);
+
+            /* 하위 메뉴 영역 */
+
+            projectsSubmenu = document.createElement("div");
+
+            projectsSubmenu.id = "mobile_projects_submenu";
+            projectsSubmenu.className = "mobile_projects_submenu";
+
+            const inner = document.createElement("div");
+
+            inner.className = "mobile_submenu_inner";
+
+            const content = document.createElement("div");
+
+            content.className = "mobile_submenu_content";
+
+            /* 상대 경로 자동 처리 */
+
+            const projectsUrl = new URL(item.href, document.baseURI);
+            const currentUrl = new URL(window.location.href);
+
+            /* 프로젝트 카테고리 생성 */
+
+            projectGroups.forEach((group) => {
+                const section = document.createElement("div");
+
+                section.className = "mobile_submenu_group";
+
+                const title = document.createElement("p");
+
+                title.className = "mobile_submenu_title";
+                title.textContent = group.name;
+
+                section.appendChild(title);
+
+                /* 프로젝트 상세 페이지 링크 생성 */
+
+                group.items.forEach((project) => {
+                    const projectLink = document.createElement("a");
+
+                    projectLink.className = "mobile_submenu_link";
+
+                    projectLink.href = new URL(project.file, projectsUrl).href;
+
+                    projectLink.textContent = project.name;
+
+                    const projectUrl = new URL(projectLink.href);
+
+                    /* 현재 프로젝트 활성화 */
+
+                    if (
+                        projectUrl.origin === currentUrl.origin &&
+                        projectUrl.pathname === currentUrl.pathname
+                    ) {
+                        projectLink.classList.add("active");
+
+                        projectLink.setAttribute("aria-current", "page");
+
+                        link.classList.add("active");
+
+                        link.removeAttribute("aria-current");
+                    }
+
+                    section.appendChild(projectLink);
+                });
+
+                content.appendChild(section);
+            });
+
+            inner.appendChild(content);
+            projectsSubmenu.appendChild(inner);
+            menuItem.appendChild(projectsSubmenu);
+
+            /* 최초에는 접힌 상태 */
+
+            setProjectsExpanded(false);
+
+            /* + / - 버튼 클릭 이벤트 */
+
+            projectsToggle.addEventListener("click", () => {
+                const expanded = projectsToggle.getAttribute("aria-expanded") === "true";
+
+                setProjectsExpanded(!expanded);
+            });
+        }
+
+        mobileGnb.appendChild(menuItem);
     });
 
     /* ========================================
@@ -319,7 +466,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         menuToggle.setAttribute("aria-expanded", "true");
 
-        /* 메뉴 스크롤 위치 초기화 */
+        /* 하위 메뉴와 스크롤 위치 초기화 */
+
+        setProjectsExpanded(false);
 
         mobileMenu.scrollTop = 0;
 
@@ -486,13 +635,9 @@ document.addEventListener("DOMContentLoaded", () => {
        COMMON - 페이지 이동 및 복원 대응
     ======================================== */
 
-    /* 페이지 이동 시 기존 메뉴 화면 유지 */
-
     window.addEventListener("pagehide", () => {
         cancelMenuTimer();
     });
-
-    /* 뒤로 가기로 이전 페이지 복원 시 메뉴 초기화 */
 
     window.addEventListener("pageshow", (event) => {
         if (event.persisted) {

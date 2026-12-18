@@ -325,9 +325,14 @@
     justify-content: space-between;
     align-items: center;
 
-    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 2;
 
+    flex-shrink: 0;
     height: 100px;
+
+    background-color: #191919;
 }
 
 /* 모바일 메뉴 내부 로고 */
@@ -399,25 +404,34 @@
     padding: 40px 0 64px;
 }
 
-.mobile_gnb a {
-    position: relative;
+/* 주 메뉴 행 */
 
+.mobile_menu_item {
+    min-width: 0;
+    border-bottom: 1px solid #555;
+}
+
+.mobile_menu_row {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
 
+.mobile_menu_link {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
     gap: 16px;
 
     padding: 24px 0;
 
-    border-bottom: 1px solid #555;
-
     color: #f5f5f5;
     text-decoration: none;
 
-    transition:
-        color 0.3s ease,
-        border-color 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 /* 메뉴 타이포그래피 */
@@ -425,68 +439,169 @@
 .mobile_gnb .mobile_menu_name {
     font-size: clamp(40px, 8vw, 88px);
     font-weight: 700;
-
     line-height: 1.1;
     letter-spacing: -0.04em;
 }
 
-/* 메뉴 넘버링 */
+/* 현재 페이지 및 키보드 포커스 */
 
-.mobile_gnb .mobile_menu_num {
+.mobile_menu_link:hover,
+.mobile_menu_link:focus-visible,
+.mobile_menu_link.active,
+.mobile_menu_link[aria-current="page"] {
+    color: var(--mainBg);
+}
+
+.mobile_menu_item:has(.mobile_menu_link.active),
+.mobile_menu_item:has(.mobile_menu_link:focus-visible) {
+    border-bottom-color: var(--mainBg);
+}
+
+/* ========================================
+   HEADER - PROJECTS + / - 버튼
+======================================== */
+
+.mobile_projects_toggle {
+    position: relative;
+
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
 
-    font-size: 14px;
-    font-weight: 400;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
 
-    letter-spacing: 1px;
-
-    color: #aaa;
+    background: transparent;
+    color: #f5f5f5;
+    cursor: pointer;
 
     transition: color 0.3s ease;
 }
 
-/* ========================================
-   HEADER - 모바일 메뉴 HOVER / FOCUS
-======================================== */
+.mobile_projects_toggle::before,
+.mobile_projects_toggle::after {
+    content: "";
+    position: absolute;
 
-.mobile_gnb a:hover,
-.mobile_gnb a:focus-visible,
-.mobile_gnb a.active,
-.mobile_gnb a[aria-current="page"] {
-    color: var(--mainBg);
-    border-bottom-color: var(--mainBg);
+    width: 22px;
+    height: 2px;
+    background-color: currentColor;
 }
 
-.mobile_gnb a:hover .mobile_menu_num,
-.mobile_gnb a:focus-visible .mobile_menu_num,
-.mobile_gnb a.active .mobile_menu_num,
-.mobile_gnb a[aria-current="page"] .mobile_menu_num {
+.mobile_projects_toggle::after {
+    transform: rotate(90deg) scaleX(1);
+    transition: transform 0.3s ease;
+}
+
+.mobile_projects_toggle[aria-expanded="true"]::after {
+    transform: rotate(90deg) scaleX(0);
+}
+
+.mobile_projects_toggle:hover,
+.mobile_projects_toggle:focus-visible,
+.mobile_projects_toggle[aria-expanded="true"] {
     color: var(--mainBg);
 }
 
 /* ========================================
-   HEADER - 모바일 메뉴 순차 등장 모션
+   HEADER - PROJECTS 아코디언
 ======================================== */
 
-#mobile_menu[open] .mobile_gnb a {
+.mobile_projects_submenu {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease,
+        visibility 0s linear 0.35s;
+}
+
+.mobile_projects_submenu.is-expanded {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease,
+        visibility 0s;
+}
+
+.mobile_submenu_inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.mobile_submenu_content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+
+    padding: 0 4px 28px 4px;
+}
+
+.mobile_submenu_group {
+    min-width: 0;
+}
+
+.mobile_submenu_title {
+    margin: 0 0 6px;
+
+    color: #aaa;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.mobile_submenu_link {
+    display: block;
+    padding: 10px 0;
+
+    color: #f5f5f5;
+    text-decoration: none;
+
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    transition: color 0.3s ease;
+}
+
+.mobile_submenu_link:hover,
+.mobile_submenu_link:focus-visible,
+.mobile_submenu_link.active,
+.mobile_submenu_link[aria-current="page"] {
+    color: var(--mainBg);
+}
+
+/* ========================================
+   HEADER - 모바일 주 메뉴 순차 등장
+   하위 메뉴에는 주 메뉴 등장 애니메이션을 적용하지 않음
+======================================== */
+
+#mobile_menu[open] .mobile_menu_item {
     animation: mobileNavIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 첫 번째 메뉴는 대기 없이 즉시 등장 */
-
-#mobile_menu[open] .mobile_gnb a:nth-child(1) {
+#mobile_menu[open] .mobile_menu_item:nth-child(1) {
     animation-delay: 0s;
 }
 
-#mobile_menu[open] .mobile_gnb a:nth-child(2) {
+#mobile_menu[open] .mobile_menu_item:nth-child(2) {
     animation-delay: 0.06s;
 }
 
-#mobile_menu[open] .mobile_gnb a:nth-child(3) {
+#mobile_menu[open] .mobile_menu_item:nth-child(3) {
     animation-delay: 0.12s;
 }
 
-#mobile_menu[open] .mobile_gnb a:nth-child(4) {
+#mobile_menu[open] .mobile_menu_item:nth-child(4) {
     animation-delay: 0.18s;
 }
 
@@ -574,7 +689,7 @@ html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
 #header .menu_toggle:focus-visible,
 #mobile_menu a:focus-visible,
 #mobile_menu button:focus-visible {
-    outline: 2px solid #7779ff;
+    outline: 2px solid var(--mainBg);
     outline-offset: 5px;
 }
 
@@ -624,8 +739,14 @@ html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
         width: 56px;
     }
 
-    .mobile_gnb a {
+    .mobile_menu_link {
         padding: 22px 0;
+    }
+
+    .mobile_submenu_content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-bottom: 24px;
     }
 
     .mobile_menu_inner {
@@ -667,7 +788,7 @@ html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
         padding: 24px 0 48px;
     }
 
-    .mobile_gnb a {
+    .mobile_menu_link {
         padding: 20px 0;
     }
 
@@ -695,7 +816,7 @@ html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
         font-size: 34px;
     }
 
-    .mobile_gnb a {
+    .mobile_menu_link {
         padding: 18px 0;
     }
 }
@@ -709,7 +830,7 @@ html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
         padding: 16px 0 32px;
     }
 
-    .mobile_gnb a {
+    .mobile_menu_link {
         padding: 12px 0;
     }
 
@@ -724,14 +845,18 @@ html.custom_cursor_enabled.mobile_menu_open #mobile_menu button * {
 
 @media (prefers-reduced-motion: reduce) {
     #mobile_menu[open],
-    #mobile_menu[open] .mobile_gnb a {
+    #mobile_menu[open] .mobile_menu_item {
         animation: none;
     }
 
     .menu_toggle .menu_line,
     .mobile_menu_close,
-    .mobile_gnb a,
-    .mobile_gnb .mobile_menu_num {
+    .mobile_menu_link,
+    .mobile_projects_toggle,
+    .mobile_projects_toggle::after,
+    .mobile_projects_submenu,
+    .mobile_projects_submenu.is-expanded,
+    .mobile_submenu_link {
         transition: none;
     }
 }
@@ -865,38 +990,10 @@ html.home-loading .home_page #footer * {
     text-align: right;
 }
 
-/* ========================================
-   LOADER - 스캔 라인
-======================================== */
+/* 로딩 화면 - 스캔 라인 제거 */
 
 .loader_scan {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 1px;
-
-    background-color: var(--mainBg);
-    box-shadow: 0 0 12px var(--mainBg);
-
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-.home-loading .loader_scan {
-    animation: loaderScan 1.2s linear forwards;
-}
-
-@keyframes loaderScan {
-    from {
-        top: 0;
-    }
-
-    to {
-        top: 100%;
-    }
+    display: none;
 }
 
 /* ========================================
@@ -964,10 +1061,4 @@ html.home-loading .home_page #footer * {
     html.home-loading .home_page #footer * {
         animation-play-state: running !important;
     }
-}
-/* 로딩 화면 - 스캔 라인 제거 */
-
-.loader_scan {
-    display: none;
-    animation: none;
 }

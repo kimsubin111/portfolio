@@ -11,15 +11,9 @@
     .bighit_page
 ) {
     --detail-side: clamp(100px, 10vw, 144px);
-
     --detail-nav-size: clamp(64px, calc(52px + 2.5vw), 100px);
     --detail-nav-gap: clamp(8px, calc(5px + 0.6vw), 16px);
-
-    --detail-mobile-left: clamp(20px, 4vw, 24px);
-    --detail-mobile-edge: 12px;
-    --detail-mobile-right: calc(
-        var(--detail-nav-size) + var(--detail-mobile-edge) * 2
-    );
+    --detail-mobile-edge: clamp(20px, 4vw, 24px);
 }
 
 /* 프로젝트 본문 및 푸터 - 공통 가로 영역 */
@@ -31,13 +25,15 @@
 .hybeAudition_page .hybeAudition_inner,
 .bighit_page .bighit_inner,
 :is(
-    .romand_page,
-    .lilybyred_page,
-    .ticktock_page,
-    .cellfusionc_page,
-    .hybeAudition_page,
-    .bighit_page
-) #footer .footer_inner {
+        .romand_page,
+        .lilybyred_page,
+        .ticktock_page,
+        .cellfusionc_page,
+        .hybeAudition_page,
+        .bighit_page
+    )
+    #footer
+    .footer_inner {
     width: calc(100% - var(--detail-side) - var(--detail-side));
     max-width: 1440px;
     margin: 0 auto;
@@ -50,10 +46,7 @@
 .detail_nav {
     position: fixed;
     top: 50%;
-    right: max(
-        calc(var(--detail-side) / 2),
-        calc((100% - 1440px) / 4)
-    );
+    right: max(calc(var(--detail-side) / 2), calc((100% - 1440px) / 4));
 
     transform: translate(50%, -50%);
 
@@ -130,7 +123,6 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 1.2;
-
     text-align: center;
     text-decoration: none;
     white-space: normal;
@@ -142,8 +134,6 @@
         background-color 0.4s ease,
         color 0.4s ease;
 }
-
-/* Hover 및 현재 프로젝트 */
 
 .detail_nav_list a:hover,
 .detail_nav_list a.active,
@@ -159,43 +149,55 @@
 }
 
 /* ========================================
-   DETAIL NAV - 모바일
-   768px 이하
+   DETAIL NAV - 태블릿 및 모바일
+   햄버거 메뉴가 표시되는 1024px 이하
 ======================================== */
 
-@media (max-width: 768px) {
-    .romand_page .romand_inner,
-    .lilybyred_page .lilybyred_inner,
-    .ticktock_page .ticktock_inner,
-    .cellfusionc_page .cellfusionc_inner,
-    .hybeAudition_page .hybeAudition_inner,
-    .bighit_page .bighit_inner,
-    :is(
-        .romand_page,
-        .lilybyred_page,
-        .ticktock_page,
-        .cellfusionc_page,
-        .hybeAudition_page,
-        .bighit_page
-    ) #footer .footer_inner {
-        width: calc(
-            100% - var(--detail-mobile-left) - var(--detail-mobile-right)
-        );
-        margin-left: var(--detail-mobile-left);
-        margin-right: var(--detail-mobile-right);
+@media (max-width: 1024px) {
+    /* 각 상세 페이지 본문 및 푸터 너비 복원 */
+
+    body:is(
+            .romand_page,
+            .lilybyred_page,
+            .ticktock_page,
+            .cellfusionc_page,
+            .hybeAudition_page,
+            .bighit_page
+        )
+        :is(
+            .romand_inner,
+            .lilybyred_inner,
+            .ticktock_inner,
+            .cellfusionc_inner,
+            .hybeAudition_inner,
+            .bighit_inner
+        ),
+    body:is(
+            .romand_page,
+            .lilybyred_page,
+            .ticktock_page,
+            .cellfusionc_page,
+            .hybeAudition_page,
+            .bighit_page
+        )
+        #footer
+        .footer_inner {
+        width: calc(100% - var(--detail-mobile-edge) - var(--detail-mobile-edge));
+        margin: 0 auto;
     }
 
+    /* 원형 탭과 BACK 버튼 전체 숨김 */
+
     .detail_nav {
-        right: calc(var(--detail-mobile-edge) + var(--detail-nav-size) / 2);
+        display: none;
     }
 }
 
 /* ========================================
-   DETAIL NAV - 세로 공간 부족 대응
-   원형 메뉴가 있는 페이지에만 적용
+   DETAIL NAV - 데스크톱 세로 공간 부족 대응
 ======================================== */
 
-@media (max-height: 560px) {
+@media (min-width: 1025px) and (max-height: 560px) {
     .detail_nav:has(.detail_nav_list a) {
         top: 100px;
         width: calc(var(--detail-nav-size) + 16px);

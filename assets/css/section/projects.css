@@ -45,18 +45,28 @@
     height: auto;
 }
 
+/* 오른쪽 상단 실버 그래픽 */
+
 .project_top {
     width: 28%;
     max-width: 540px;
+
     top: 140px;
-    left: -17%;
+    right: -17%;
+
+    transform: scaleX(-1);
 }
+
+/* 왼쪽 하단 실버 그래픽 */
 
 .project_bottom {
     width: 30%;
     max-width: 580px;
-    right: -3%;
+
+    left: -3%;
     bottom: -5vw;
+
+    transform: scaleX(-1);
 }
 
 /* ========================================
@@ -615,12 +625,12 @@
     .project_top {
         width: 35%;
         top: 100px;
-        left: -24%;
+        right: -24%;
     }
 
     .project_bottom {
         width: 40%;
-        right: -10%;
+        left: -10%;
     }
 
     /* 푸터 */
