@@ -87,9 +87,9 @@
        HOME - 마우스 패럴랙스 설정
     ======================================== */
 
-    const MAX_X = 16;
-    const MAX_Y = 10;
-    const EASE = 0.065;
+    const MAX_X = 20;
+    const MAX_Y = 12;
+    const EASE = 0.08;
 
     let targetX = 0;
     let targetY = 0;
@@ -215,11 +215,15 @@
         passive: true,
     });
 
+    /* 마우스가 화면을 벗어나면 원래 위치로 복귀 */
+
     window.addEventListener("pointerout", (event) => {
         if (event.pointerType === "mouse" && !event.relatedTarget) {
             reset();
         }
     });
+
+    /* 브라우저 포커스 해제 */
 
     window.addEventListener("blur", () => {
         reset(true);
