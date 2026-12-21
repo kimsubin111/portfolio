@@ -4,22 +4,18 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <!-- favicon -->
         <link rel="icon" href="../img/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png" />
         <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png" />
 
-        <!-- Lenis -->
         <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
 
-        <!-- setting -->
         <link rel="stylesheet" href="../css/setting/font.css" />
         <link rel="stylesheet" href="../css/setting/vars.css" />
         <link rel="stylesheet" href="../css/setting/reset.css" />
         <link rel="stylesheet" href="../css/setting/common.css" />
 
-        <!-- section -->
         <link rel="stylesheet" href="../css/section/header.css" />
         <link rel="stylesheet" href="../css/section/about.css" />
 
@@ -27,7 +23,6 @@
     </head>
 
     <body class="about_page">
-        <!-- 로고 전용 레이어 -->
         <div class="header_logo_layer">
             <div class="container">
                 <a href="../../index.html" class="logo">
@@ -36,7 +31,6 @@
             </div>
         </div>
 
-        <!-- HEADER -->
         <header id="header">
             <div class="container header_inner">
                 <nav class="gnb">
@@ -45,7 +39,6 @@
                     <a href="contact.html">CONTACT</a>
                 </nav>
 
-                <!-- 모바일 햄버거 버튼 -->
                 <button
                     type="button"
                     class="menu_toggle"
@@ -60,31 +53,30 @@
             </div>
         </header>
 
-        <!-- MAIN -->
         <main id="main">
-            <!-- 상단 인트로 -->
             <section class="about_intro" data-header="dark">
                 <div class="intro_visual">
-                    <video
-                        class="silver_logo"
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        preload="auto"
-                        aria-hidden="true"
-                    >
-                        <source src="../img/SilverLogo.webm" type="video/webm" />
-                    </video>
+                    <picture>
+                        <source
+                            media="(prefers-reduced-motion: reduce)"
+                            srcset="../img/silverLogoTopStill.webp"
+                        />
+                        <img
+                            class="silver_logo"
+                            src="../img/silverLogoTopMotion.webp"
+                            width="496"
+                            height="698"
+                            fetchpriority="high"
+                            alt=""
+                        />
+                    </picture>
 
                     <h1>관찰에서 시작해, 새로운 시각으로.</h1>
                 </div>
             </section>
 
-            <!-- ABOUT 정보 영역 -->
             <section class="about_content">
                 <div class="container">
-                    <!-- 자기소개 -->
                     <div class="about_desc">
                         <p>
                             대상의 특성을 세심하게 관찰하고 새로운 시각으로 해석하며,<br />
@@ -93,7 +85,6 @@
                     </div>
 
                     <div class="about_info">
-                        <!-- PROFILE -->
                         <div class="info_row">
                             <div class="info_title">
                                 <h2>PROFILE</h2>
@@ -113,7 +104,6 @@
                             </dl>
                         </div>
 
-                        <!-- EDUCATION -->
                         <div class="info_row">
                             <div class="info_title">
                                 <h2>EDUCATION</h2>
@@ -154,7 +144,6 @@
                             </dl>
                         </div>
 
-                        <!-- AWARDS -->
                         <div class="info_row">
                             <div class="info_title">
                                 <h2>AWARDS</h2>
@@ -176,7 +165,6 @@
                             </dl>
                         </div>
 
-                        <!-- CERTIFICATION -->
                         <div class="info_row">
                             <div class="info_title">
                                 <h2>CERTIFICATION</h2>
@@ -206,7 +194,6 @@
                             </dl>
                         </div>
 
-                        <!-- SKILLS & TOOLS -->
                         <div class="info_row">
                             <div class="info_title">
                                 <h2>SKILLS &amp; TOOLS</h2>
@@ -239,27 +226,28 @@
                 </div>
             </section>
 
-            <!-- 하단 아웃트로 -->
             <section class="about_outro" data-header="dark">
                 <div class="outro_visual">
-                    <video
-                        class="silver_logo"
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        preload="auto"
-                        aria-hidden="true"
-                    >
-                        <source src="../img/silverLogoBottom.webm" type="video/webm" />
-                    </video>
+                    <picture>
+                        <source
+                            media="(prefers-reduced-motion: reduce)"
+                            srcset="../img/silverLogoBottomStill.webp"
+                        />
+                        <img
+                            class="silver_logo"
+                            src="../img/silverLogoBottomMotion.webp"
+                            width="500"
+                            height="320"
+                            loading="lazy"
+                            alt=""
+                        />
+                    </picture>
 
                     <h2>A DIFFERENT PERSPECTIVE.</h2>
                 </div>
             </section>
         </main>
 
-        <!-- FOOTER -->
         <footer id="footer" data-header="dark">
             <div class="container footer_inner">
                 <p>GRAPHIC &amp; DIGITAL DESIGN PORTFOLIO</p>
@@ -267,17 +255,13 @@
             </div>
         </footer>
 
-        <!-- JS -->
         <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
         <script src="../js/common.js"></script>
         <script src="../js/mEffect.js"></script>
 
-        <!-- ABOUT - 스크롤 등장 모션 및 영상 제어 -->
         <script>
             (() => {
                 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-                const videos = document.querySelectorAll(".about_page video.silver_logo");
 
                 const aboutInfo = document.querySelector(".about_info");
 
@@ -285,30 +269,12 @@
 
                 let observer;
 
-                /* 실버 로고 영상 재생 제어 */
-
-                function updateVideo() {
-                    videos.forEach((video) => {
-                        if (reduced.matches) {
-                            video.autoplay = false;
-                            video.pause();
-                        } else {
-                            video.autoplay = true;
-                            video.play().catch(() => {});
-                        }
-                    });
-                }
-
-                /* 스크롤에 따른 정보 영역 등장 */
-
                 function initScrollMotion() {
                     if (!aboutInfo || !infoRows.length) return;
 
                     if (observer) {
                         observer.disconnect();
                     }
-
-                    /* 움직임 감소 설정 및 미지원 브라우저 대응 */
 
                     if (reduced.matches || !("IntersectionObserver" in window)) {
                         aboutInfo.classList.remove("reveal_ready");
@@ -320,8 +286,6 @@
                         return;
                     }
 
-                    /* 화면 높이의 80% 지점에서 등장 */
-
                     const triggerPoint = window.innerHeight * 0.8;
 
                     const bottomMargin = Math.round(window.innerHeight * 0.2);
@@ -332,8 +296,6 @@
                                 if (!entry.isIntersecting) return;
 
                                 entry.target.classList.add("is_visible");
-
-                                /* 한 번 등장하면 관찰 종료 */
 
                                 observer.unobserve(entry.target);
                             });
@@ -348,8 +310,6 @@
                     infoRows.forEach((row) => {
                         if (row.classList.contains("is_visible")) return;
 
-                        /* 새로고침 및 이전 페이지 복귀 대응 */
-
                         if (row.getBoundingClientRect().top <= triggerPoint) {
                             row.classList.add("is_visible");
                         } else {
@@ -360,12 +320,7 @@
                     aboutInfo.classList.add("reveal_ready");
                 }
 
-                /* 초기 실행 */
-
-                updateVideo();
                 initScrollMotion();
-
-                /* 화면 크기 변경 대응 */
 
                 let resizeTimer;
 
@@ -377,16 +332,9 @@
                     }, 150);
                 });
 
-                /* 뒤로가기 및 페이지 복귀 대응 */
-
                 window.addEventListener("pageshow", initScrollMotion);
 
-                /* 움직임 감소 설정 변경 대응 */
-
-                reduced.addEventListener("change", () => {
-                    updateVideo();
-                    initScrollMotion();
-                });
+                reduced.addEventListener("change", initScrollMotion);
             })();
         </script>
     </body>
